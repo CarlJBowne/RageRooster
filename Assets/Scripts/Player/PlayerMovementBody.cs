@@ -30,7 +30,7 @@ using System.Reflection;
 namespace RageRooster.Player
 {
     [RequireComponent(typeof(Rigidbody), typeof(CapsuleCollider), typeof(NavMeshAgent))]
-    public sealed class PlayerMovementBody : MovingBody
+    public sealed class PlayerMovementBody : MovementBody
     {
         #region Config
         /// <summary>

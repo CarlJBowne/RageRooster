@@ -4,7 +4,7 @@ using System.Text;
 using SLS.GeneralUtilities.Events;
 using UnityEngine;
 
-namespace SLS.GeneralUtilities.Events
+namespace SLS.GeneralUtilities.Syncables
 {
     /// <summary>
     /// A serializable wrapper around a value of type <typeparamref name="T"/> that exposes change events
@@ -734,7 +734,7 @@ namespace SLS.GeneralUtilities.Events
             slider.minValue = Min;
             slider.maxValue = Max;
             slider.value = Value;
-            CallOnValueChanged(Value);
+            //CallOnValueChanged(Value);
             slider.onValueChanged.AddListener(SetValue);
         }
     }

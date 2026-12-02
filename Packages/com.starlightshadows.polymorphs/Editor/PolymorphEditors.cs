@@ -22,7 +22,7 @@ public class PolymorphEditors
         GenericMenu menu = new();
 
 
-        List<Type> types = Polymorph.GetSubtypes(baseType, false/*, true*/);
+        List<Type> types = Polymorph.GetSubtypes(baseType);
         for (int i = 0; i < types.Count; i++) Add(types[i]);
         void Add(Type t)
         {
@@ -489,7 +489,7 @@ public class PolymorphEditors
                 TextField = new TextField("").AddTo(this);
                 TextField.style.flexGrow = 1f;
 
-                Types = Polymorph.GetSubtypes(baseType, false/*, true*/);
+                Types = Polymorph.GetSubtypes(baseType);
 
                 TypeField = new PopupField<Type>(Types, -1, Name, Name).AddTo(this);
                 string Name(Type t) => t?.Name.Replace($"{baseType.Name}+", "");

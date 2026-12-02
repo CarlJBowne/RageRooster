@@ -355,6 +355,7 @@ GameObject:
   - component: {fileID: 6328031082010280587}
   - component: {fileID: 3941225653291784218}
   - component: {fileID: 5308702871419483742}
+  - component: {fileID: 1238817512199179284}
   - component: {fileID: 4050968043308300902}
   - component: {fileID: 2069593994508189260}
   - component: {fileID: 5813673675774806942}
@@ -481,13 +482,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: SLS.StateMachineH.Runtime::SLS.StateMachineH.Signals.SignalManager
   <State>k__BackingField: {fileID: 8455434200384702600}
+  CoreComp: {fileID: 0}
   signals:
     serializedHashes: 
     serializedKeys: []
     serializedValues: []
   blockParentNodes: 0
   blockGlobalNode: 0
-  manager: {fileID: 2472513421387103827}
   queueSignals: 1
 --- !u!114 &6328031082010280587
 MonoBehaviour:
@@ -525,7 +526,7 @@ MonoBehaviour:
   <defaultCheckBuffer>k__BackingField: 0.1
   <RB>k__BackingField: {fileID: 1838944232945776554}
   <Collider>k__BackingField: {fileID: 598530174602593461}
-  <NavAgent>k__BackingField: {fileID: 0}
+  <NavAgent>k__BackingField: {fileID: 1755664598433715571}
   <Velocity>k__BackingField:
     allowBackwards: 1
     lookVelocity: 0
@@ -557,6 +558,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: SLS.Physics.3D::SLS.Physics3D.MovingBodyHelper
   _movingBody: {fileID: 3941225653291784218}
+--- !u!114 &1238817512199179284
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2950555048310845610}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df6578a1ac9df71418fbb5d962df6c61, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SLS.Physics3D::SLS.Physics.PushableBody
+  <PushPriority>k__BackingField: 5
+  <PushResistance>k__BackingField: 0.75
 --- !u!114 &4050968043308300902
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -573,6 +588,7 @@ MonoBehaviour:
   lockToNavMesh: 1
   <detectionRange>k__BackingField: 0.35
   <altGroundResolver>k__BackingField: {fileID: 2069593994508189260}
+  DoSecondarySweep: 0
 --- !u!114 &2069593994508189260
 MonoBehaviour:
   m_ObjectHideFlags: 0

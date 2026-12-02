@@ -396,6 +396,10 @@ namespace SLS.Singletons
 
     }
 
+    /// <summary>
+    /// A near-instant Backing Field-based implementation for Singletons! Now with Password Protection!
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
     public class SingletonLocked<T> where T : class
     {
         public SingletonLocked(string password, bool immediate = false, params Func<T>[] createAttempts)

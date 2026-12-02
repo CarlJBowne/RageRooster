@@ -297,6 +297,19 @@ namespace SLS.ListUtilities.Editor
             header.Bind(listProperty);
             FinishBind();
         }
+        /// <summary>
+        /// Basic Binding functionality. Should be overridden by a new signature if necessary to process any data sources passed in in the derived constructor. <br/>
+        /// Derivation Guide: Establish necessary Data sources, then call header.Bind, then FinishBind().
+        /// </summary>
+        /// <param name="listProperty">SerializedProperty representing the array this list will display.</param>
+        public void BindProperty(SerializedProperty listProperty, string title)
+        {
+            property = listProperty;
+            AssertProperties(property);
+            this.Bind(property.serializedObject);
+            header.Bind(title, listProperty);
+            FinishBind();
+        }
 
         /// <summary>
         /// Finalize binding: build items and register undo/redo handlers.
@@ -1211,7 +1224,7 @@ namespace SLS.ListUtilities.Editor
                 selected ? invalid ? SelectionInvalidColor : SelectionColor
                 : invalid ? InvalidColor : Color.clear;
 
-        public static Color SelectionColor => ElementHighlight.ButtonClickedBack;
+        public static Color SelectionColor => EditorColors.ButtonClickedBack;
         public static Color InvalidColor = new(.44f, .24f, .24f);
         public static Color SelectionInvalidColor = new(.486f, .274f, .428f);
 
