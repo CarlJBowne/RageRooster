@@ -43,6 +43,7 @@ namespace SLS.ObjectUtilities
                 result = instance.AddComponent<Spawnable>();
             result.IsPrefab = false;
             if (parent != null) instance.transform.parent = parent;
+            instance.SetActive(false);
             return result;
         }
 

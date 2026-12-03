@@ -21,6 +21,8 @@ public class BoulderThrowerBB : MonoBehaviour
     public void Awake()
     {
         target = Player.Transform;
+        warnings.Initialize();
+        projectiles.Initialize();
     }
 
     private void Update()
