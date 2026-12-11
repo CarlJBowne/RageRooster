@@ -66,7 +66,7 @@ namespace SLS.Physics3D
         {
             if (Value == target || target == Vector3.zero) return;
             Value = target;
-            RotationQ = Quaternion.LookRotation(target, Up);
+            Rotation = Quaternion.LookRotation(target, Up).eulerAngles;
         }
 
         /// <summary>
@@ -83,7 +83,7 @@ namespace SLS.Physics3D
             // Recompute rotation so the current forward direction is preserved using the new up.
             // If Value is zero fall back to current transform.forward.
             var forward = Value == Vector3.zero ? transform.forward : Value;
-            RotationQ = Quaternion.LookRotation(forward, Up);
+            Rotation = Quaternion.LookRotation(forward, Up).eulerAngles;
         }
 
         /// <summary>

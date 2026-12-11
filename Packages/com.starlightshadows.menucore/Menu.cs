@@ -38,6 +38,13 @@ namespace SLS.MenuCore
 
         #region Instance Behavior
 
+        private void Reset()
+        {
+            canvasGroup = GetComponent<CanvasGroup>();
+            canvasGroup.blocksRaycasts = true;
+            canvasGroup.ignoreParentGroups = true;
+        }
+
         protected virtual void Awake()
         {
             if (isLabeled)
@@ -67,17 +74,16 @@ namespace SLS.MenuCore
 
         public void Open() => Menu.Open(this);
 
-        public void Close(bool stopOverride = false)
+        public void Close()
         {
-            if (!stopOverride || !closeOverride.HasCalls) Menu.Close(this);
-            else closeOverride.Invoke();
+            if (closeOverride.HasCalls) closeOverride.Invoke();
+            else Menu.Close(this);
         }
-        public void TrueClose() => Close(false);
+        public void TrueClose() => Menu.Close(this);
 
 
         protected virtual void SetVisibility(bool value, float? overrideLength = null)
         {
-            SetInteractable(value);
             float targetLength = value
                 ? overrideLength ?? fadeInTime
                 : overrideLength ?? fadeOutTime;
@@ -159,6 +165,7 @@ namespace SLS.MenuCore
 
         #region Static Behavior
 
+
         public static void Open(Menu menu, bool overrideRedundancyCheck = false)
         {
             if (menu == null) return;
@@ -176,7 +183,7 @@ namespace SLS.MenuCore
 
             if (menu.defaultSelection != null) menu.defaultSelection.Select();
 
-            if (ActiveMenus.Count > 2) ActiveMenus[^2]?.SetInteractable(false);
+            if (ActiveMenus.Count > 1 && ActiveMenus[^2] != null) ActiveMenus[^2].SetInteractable(false);
 
             menu.OnOpen();
         }
@@ -197,7 +204,7 @@ namespace SLS.MenuCore
             menu.SetVisibility(false);
             menu.SetInteractable(false);
 
-            if (ActiveMenus.Count > 1) ActiveMenus[^1]?.SetInteractable(true);
+            if (ActiveMenus.Count > 0 && ActiveMenus[^1] != null) ActiveMenus[^1].SetInteractable(true);
             menu.OnClose();
         }
 

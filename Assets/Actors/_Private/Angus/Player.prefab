@@ -545,6 +545,7 @@ MonoBehaviour:
     JumpMarkerPos3: {x: 0, y: 0, z: 0}
     DisplayClosestNavEdge: 0
   bonkThreshold: 15
+  moveUpdateThresholdSqr: 4
 --- !u!114 &5308702871419483742
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -888,7 +889,7 @@ MonoBehaviour:
     distanceAngleWeighting: 0.5
     viewColor: {r: 1, g: 0, b: 0, a: 1}
   rangedAimingRange:
-    front: {fileID: 0}
+    front: {fileID: 2494881031508191783}
     maxDistance: 20.021955
     maxAngle: 8.84509
     distanceAngleWeighting: 0.5
@@ -11117,8 +11118,8 @@ PrefabInstance:
     - target: {fileID: 5468325439734856268, guid: aada0ff0faa779d42804f021194f2ede,
         type: 3}
       propertyPath: managedReferences[343584772953473387].pressEvent._PersistentCalls.Array.data[0]._PersistentArguments.Array.data[0]._String
-      value: SLS.StateMachineH.State, SLS.StateMachineH, Version=0.0.0.0, Culture=neutral,
-        PublicKeyToken=null
+      value: SLS.StateMachineUltimate.State, SLS.StateMachineUltimate, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
       objectReference: {fileID: 0}
     - target: {fileID: 5468325439734856268, guid: aada0ff0faa779d42804f021194f2ede,
         type: 3}
@@ -11128,8 +11129,8 @@ PrefabInstance:
     - target: {fileID: 5468325439734856268, guid: aada0ff0faa779d42804f021194f2ede,
         type: 3}
       propertyPath: managedReferences[3995430819782459490].pressEvent._PersistentCalls.Array.data[0]._PersistentArguments.Array.data[0]._String
-      value: SLS.StateMachineH.State, SLS.StateMachineH, Version=0.0.0.0, Culture=neutral,
-        PublicKeyToken=null
+      value: SLS.StateMachineUltimate.State, SLS.StateMachineUltimate, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
       objectReference: {fileID: 0}
     - target: {fileID: 6080566082621996169, guid: aada0ff0faa779d42804f021194f2ede,
         type: 3}
@@ -11173,12 +11174,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6823184557863623240, guid: aada0ff0faa779d42804f021194f2ede,
         type: 3}
+      propertyPath: 'managedReferences[1950655830041821321]'
+      value: RageRooster.Player PlayerButtonAction/BasicPush
+      objectReference: {fileID: 0}
+    - target: {fileID: 6823184557863623240, guid: aada0ff0faa779d42804f021194f2ede,
+        type: 3}
       propertyPath: managedReferences[343584772953473388].persistAcrossStateChange
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6823184557863623240, guid: aada0ff0faa779d42804f021194f2ede,
         type: 3}
       propertyPath: managedReferences[343584772953473388].pressEvent._PersistentCalls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6823184557863623240, guid: aada0ff0faa779d42804f021194f2ede,
+        type: 3}
+      propertyPath: managedReferences[1950655830041821321].pressEvent._PersistentCalls.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6823184557863623240, guid: aada0ff0faa779d42804f021194f2ede,
@@ -11244,8 +11255,8 @@ PrefabInstance:
     - target: {fileID: 6823184557863623240, guid: aada0ff0faa779d42804f021194f2ede,
         type: 3}
       propertyPath: managedReferences[343584772953473388].pressEvent._PersistentCalls.Array.data[0]._PersistentArguments.Array.data[0]._String
-      value: SLS.StateMachineH.State, SLS.StateMachineH, Version=0.0.0.0, Culture=neutral,
-        PublicKeyToken=null
+      value: SLS.StateMachineUltimate.State, SLS.StateMachineUltimate, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
       objectReference: {fileID: 0}
     - target: {fileID: 6823184557863623240, guid: aada0ff0faa779d42804f021194f2ede,
         type: 3}
@@ -11255,8 +11266,8 @@ PrefabInstance:
     - target: {fileID: 6823184557863623240, guid: aada0ff0faa779d42804f021194f2ede,
         type: 3}
       propertyPath: managedReferences[1950655830041821321].pressEvent._PersistentCalls.Array.data[0]._PersistentArguments.Array.data[0]._String
-      value: SLS.StateMachineH.State, SLS.StateMachineH, Version=0.0.0.0, Culture=neutral,
-        PublicKeyToken=null
+      value: SLS.StateMachineUltimate.State, SLS.StateMachineUltimate, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
       objectReference: {fileID: 0}
     - target: {fileID: 7018513612467870576, guid: aada0ff0faa779d42804f021194f2ede,
         type: 3}

@@ -119,8 +119,8 @@ namespace RageRooster.Player
         }
         public event Action OnMovingUpdate
         {
-            add => Player.onMovingUpdate += value;
-            remove => Player.onMovingUpdate -= value;
+            add => PlayerMovementBody.MovingUpdateAction += value;
+            remove => PlayerMovementBody.MovingUpdateAction -= value;
         }
 
 

@@ -636,6 +636,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: FirstEnemy (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 4811522196661094151, guid: bae59963cc72d7944868ead2202c05a2,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5509848047531447944, guid: bae59963cc72d7944868ead2202c05a2,
         type: 3}
       propertyPath: drawBones
@@ -980,7 +985,7 @@ MonoBehaviour:
   ignoreVerticalAngle: 1
   collider: {fileID: 66392603}
   spawnPoint: {fileID: 1570299641}
-  forDeathOnly: 0
+  deathCheckpoint: 0
 --- !u!1001 &98920397
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1097,6 +1102,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: FirstEnemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 4811522196661094151, guid: bae59963cc72d7944868ead2202c05a2,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5509848047531447944, guid: bae59963cc72d7944868ead2202c05a2,
         type: 3}
@@ -1909,6 +1919,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: FirstEnemy (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 4811522196661094151, guid: bae59963cc72d7944868ead2202c05a2,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5509848047531447944, guid: bae59963cc72d7944868ead2202c05a2,
         type: 3}
       propertyPath: drawBones
@@ -2070,7 +2085,7 @@ MonoBehaviour:
   ignoreVerticalAngle: 1
   collider: {fileID: 214574413}
   spawnPoint: {fileID: 493301647}
-  forDeathOnly: 0
+  deathCheckpoint: 0
 --- !u!1001 &216364745
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3647,6 +3662,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3145813414867778545, guid: 6ec54ea628c80164a8279f37f545e574,
+        type: 3}
+      propertyPath: <Root>k__BackingField
+      value: 
+      objectReference: {fileID: 818894099}
     - target: {fileID: 6484347043547343256, guid: 6ec54ea628c80164a8279f37f545e574,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -3718,6 +3738,18 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 453545569}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &453545571 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3145813414867778545, guid: 6ec54ea628c80164a8279f37f545e574,
+    type: 3}
+  m_PrefabInstance: {fileID: 453545569}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87f84e3297bc58b42a482a677e3ef8ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RageRooster.Core::SpawnPoint
 --- !u!1001 &459607163
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4129,6 +4161,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: FloatingEnemy1 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3500639052055708832, guid: 1321a3ef03ad2e64d9fd745d79e72abe,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5263,8 +5300,6 @@ MonoBehaviour:
     velocity: {x: 0, y: 0, z: 0}
     tags:
       intValue: 128
-    oldTags:
-    - name: Pit
     _displayName: 
   sourceEntity: {fileID: 0}
 --- !u!114 &626340388
@@ -5284,8 +5319,6 @@ MonoBehaviour:
     velocity: {x: 0, y: 0, z: 0}
     tags:
       intValue: 128
-    oldTags:
-    - name: Pit
     _displayName: 
   sourceEntity: {fileID: 0}
 --- !u!114 &626340389
@@ -5305,8 +5338,6 @@ MonoBehaviour:
     velocity: {x: 0, y: 0, z: 0}
     tags:
       intValue: 128
-    oldTags:
-    - name: Pit
     _displayName: 
   sourceEntity: {fileID: 0}
 --- !u!114 &626340390
@@ -5326,8 +5357,6 @@ MonoBehaviour:
     velocity: {x: 0, y: 0, z: 0}
     tags:
       intValue: 128
-    oldTags:
-    - name: Pit
     _displayName: 
   sourceEntity: {fileID: 0}
 --- !u!1001 &633594765
@@ -6313,10 +6342,18 @@ MonoBehaviour:
     - {fileID: 1570299641}
     - {fileID: 214574414}
     - {fileID: 493301647}
+    - {fileID: 1256392810}
+    - {fileID: 1058029034}
+    - {fileID: 1990579851}
+    - {fileID: 453545571}
   <Spawns>k__BackingField:
   - {fileID: 1657722308}
   - {fileID: 1570299641}
   - {fileID: 493301647}
+  - {fileID: 1256392810}
+  - {fileID: 1058029034}
+  - {fileID: 1990579851}
+  - {fileID: 453545571}
   <EntranceActors>k__BackingField:
   - {fileID: 66392604}
   - {fileID: 214574414}
@@ -6545,6 +6582,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: FirstEnemy (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4811522196661094151, guid: bae59963cc72d7944868ead2202c05a2,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5509848047531447944, guid: bae59963cc72d7944868ead2202c05a2,
         type: 3}
@@ -8846,6 +8888,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: FirstEnemy
       objectReference: {fileID: 0}
+    - target: {fileID: 4811522196661094151, guid: bae59963cc72d7944868ead2202c05a2,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5509848047531447944, guid: bae59963cc72d7944868ead2202c05a2,
         type: 3}
       propertyPath: drawBones
@@ -9500,6 +9547,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3145813414867778545, guid: 6ec54ea628c80164a8279f37f545e574,
+        type: 3}
+      propertyPath: <Root>k__BackingField
+      value: 
+      objectReference: {fileID: 818894099}
     - target: {fileID: 4474092072436789108, guid: 6ec54ea628c80164a8279f37f545e574,
         type: 3}
       propertyPath: m_Radius
@@ -9541,6 +9593,18 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1058029032}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1058029034 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3145813414867778545, guid: 6ec54ea628c80164a8279f37f545e574,
+    type: 3}
+  m_PrefabInstance: {fileID: 1058029032}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87f84e3297bc58b42a482a677e3ef8ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RageRooster.Core::SpawnPoint
 --- !u!1001 &1070344040
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11192,6 +11256,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3145813414867778545, guid: 6ec54ea628c80164a8279f37f545e574,
+        type: 3}
+      propertyPath: <Root>k__BackingField
+      value: 
+      objectReference: {fileID: 818894099}
     - target: {fileID: 4474092072436789108, guid: 6ec54ea628c80164a8279f37f545e574,
         type: 3}
       propertyPath: m_Radius
@@ -11233,6 +11302,18 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1256392808}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1256392810 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3145813414867778545, guid: 6ec54ea628c80164a8279f37f545e574,
+    type: 3}
+  m_PrefabInstance: {fileID: 1256392808}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87f84e3297bc58b42a482a677e3ef8ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RageRooster.Core::SpawnPoint
 --- !u!1001 &1258111272
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11964,6 +12045,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: FirstEnemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 4811522196661094151, guid: bae59963cc72d7944868ead2202c05a2,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5509848047531447944, guid: bae59963cc72d7944868ead2202c05a2,
         type: 3}
@@ -13441,6 +13527,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: FirstEnemy
       objectReference: {fileID: 0}
+    - target: {fileID: 4811522196661094151, guid: bae59963cc72d7944868ead2202c05a2,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5509848047531447944, guid: bae59963cc72d7944868ead2202c05a2,
         type: 3}
       propertyPath: drawBones
@@ -13831,6 +13922,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: FirstEnemy (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4811522196661094151, guid: bae59963cc72d7944868ead2202c05a2,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5509848047531447944, guid: bae59963cc72d7944868ead2202c05a2,
         type: 3}
@@ -15127,6 +15223,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: FirstEnemy (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 4811522196661094151, guid: bae59963cc72d7944868ead2202c05a2,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5509848047531447944, guid: bae59963cc72d7944868ead2202c05a2,
         type: 3}
       propertyPath: drawBones
@@ -15272,6 +15373,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: FirstEnemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 4811522196661094151, guid: bae59963cc72d7944868ead2202c05a2,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5509848047531447944, guid: bae59963cc72d7944868ead2202c05a2,
         type: 3}
@@ -15798,6 +15904,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: FirstEnemy
       objectReference: {fileID: 0}
+    - target: {fileID: 4811522196661094151, guid: bae59963cc72d7944868ead2202c05a2,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5509848047531447944, guid: bae59963cc72d7944868ead2202c05a2,
         type: 3}
       propertyPath: drawBones
@@ -15927,12 +16038,11 @@ PrefabInstance:
         type: 3}
       propertyPath: onSpeakerEvent._PersistentCalls.Array.data[0]._Target
       value: 
-      objectReference: {fileID: 3210499484089810659, guid: 5096cd543e777e240af87643ae7b164b,
-        type: 2}
+      objectReference: {fileID: 1748785569}
     - target: {fileID: 2537451845475224294, guid: 58f71227e2d564e4384e3adb95ef92ad,
         type: 3}
       propertyPath: onSpeakerEvent._PersistentCalls.Array.data[0]._MemberName
-      value: EnableUpgrade
+      value: Activate
       objectReference: {fileID: 0}
     - target: {fileID: 3810066800691453347, guid: 58f71227e2d564e4384e3adb95ef92ad,
         type: 3}
@@ -15950,6 +16060,31 @@ PrefabInstance:
         type: 3}
       propertyPath: targetGroup
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3810066800691453347, guid: 58f71227e2d564e4384e3adb95ef92ad,
+        type: 3}
+      propertyPath: convoFinishedSave.ID
+      value: TalkedToDropLaunchFrog
+      objectReference: {fileID: 0}
+    - target: {fileID: 3810066800691453347, guid: 58f71227e2d564e4384e3adb95ef92ad,
+        type: 3}
+      propertyPath: convoFinishedSave.CollectionID
+      value: RockyFurrows
+      objectReference: {fileID: 0}
+    - target: {fileID: 3810066800691453347, guid: 58f71227e2d564e4384e3adb95ef92ad,
+        type: 3}
+      propertyPath: onConversationEnd._PersistentCalls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3810066800691453347, guid: 58f71227e2d564e4384e3adb95ef92ad,
+        type: 3}
+      propertyPath: onConversationEnd._PersistentCalls.Array.data[0]._Target
+      value: 
+      objectReference: {fileID: 1748785569}
+    - target: {fileID: 3810066800691453347, guid: 58f71227e2d564e4384e3adb95ef92ad,
+        type: 3}
+      propertyPath: onConversationEnd._PersistentCalls.Array.data[0]._MemberName
+      value: Activate
       objectReference: {fileID: 0}
     - target: {fileID: 4096348619872539493, guid: 58f71227e2d564e4384e3adb95ef92ad,
         type: 3}
@@ -16014,7 +16149,11 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6454999864905180250, guid: 58f71227e2d564e4384e3adb95ef92ad,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1748785569}
   m_SourcePrefab: {fileID: 100100000, guid: 58f71227e2d564e4384e3adb95ef92ad, type: 3}
 --- !u!4 &1748785567 stripped
 Transform:
@@ -16022,6 +16161,26 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1748785566}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1748785568 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6454999864905180250, guid: 58f71227e2d564e4384e3adb95ef92ad,
+    type: 3}
+  m_PrefabInstance: {fileID: 1748785566}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1748785569
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1748785568}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76565aa06d1210e4b99ef85fbd1be9ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RageRooster.Actors::Assets.Scripts.Actors.UpgradeUtility
+  targetUpgrade: 0
+  value: 1
 --- !u!1001 &1752345470
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16316,6 +16475,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: FirstEnemy (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4811522196661094151, guid: bae59963cc72d7944868ead2202c05a2,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5509848047531447944, guid: bae59963cc72d7944868ead2202c05a2,
         type: 3}
@@ -18348,6 +18512,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: FirstEnemy (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 4811522196661094151, guid: bae59963cc72d7944868ead2202c05a2,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5509848047531447944, guid: bae59963cc72d7944868ead2202c05a2,
         type: 3}
       propertyPath: drawBones
@@ -18872,6 +19041,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3145813414867778545, guid: 6ec54ea628c80164a8279f37f545e574,
+        type: 3}
+      propertyPath: <Root>k__BackingField
+      value: 
+      objectReference: {fileID: 818894099}
     - target: {fileID: 4474092072436789108, guid: 6ec54ea628c80164a8279f37f545e574,
         type: 3}
       propertyPath: m_Radius
@@ -18908,6 +19082,18 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1990579849}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1990579851 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3145813414867778545, guid: 6ec54ea628c80164a8279f37f545e574,
+    type: 3}
+  m_PrefabInstance: {fileID: 1990579849}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87f84e3297bc58b42a482a677e3ef8ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RageRooster.Core::SpawnPoint
 --- !u!1 &1990602087
 GameObject:
   m_ObjectHideFlags: 0
@@ -18964,6 +19150,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: FirstEnemy (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4811522196661094151, guid: bae59963cc72d7944868ead2202c05a2,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5509848047531447944, guid: bae59963cc72d7944868ead2202c05a2,
         type: 3}
@@ -19983,6 +20174,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: FloatingEnemy1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3500639052055708832, guid: 1321a3ef03ad2e64d9fd745d79e72abe,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

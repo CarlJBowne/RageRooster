@@ -38,8 +38,7 @@ namespace RageRooster.Player
             {
                 float Dot = Vector3.Dot(controlDirection, currentDirection);
 
-                if (maxTurnSpeed > 0) Player.MovementBody.Direction.Set
-                        (Player.Controller.camAdjustedMovement, maxTurnSpeed * Time.fixedDeltaTime);
+                if (maxTurnSpeed > 0) Player.MovementBody.Direction.Set(controlDirection, maxTurnSpeed * Time.fixedDeltaTime);
 
                 if (!outwardTurn) currentSpeed *= Dot;
 

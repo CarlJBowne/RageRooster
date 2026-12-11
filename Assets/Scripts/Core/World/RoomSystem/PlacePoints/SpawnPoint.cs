@@ -29,6 +29,17 @@ public class SpawnPoint : RoomActor
     /// </summary>
     public bool snapToFloor = true;
 
+    public string DesiredName(int wouldBeIndex)
+    {
+        if (!badNames.Contains(gameObject.name)) return gameObject.name;
+        if (!badNames.Contains(transform.parent.gameObject.name)) return transform.parent.gameObject.name + "_Spawn";
+        return $"{wouldBeIndex}_Spawn";
+    }
+    private static List<string> badNames = new()
+    {
+        "SpawnPoint", "Spawn Point", "Spawn", "spawn", "spawnpoint", "spawn point", "spawnPoint",
+        "SavePoint", "Save Point", "Save", "save", "savepoint", "save point", "savePoint"
+    };
 
 
     /// <summary>
@@ -53,7 +64,7 @@ public class SpawnPoint : RoomActor
     public override void OnRegister()
     {
         Root.Spawns.Add(this, true);
-        Root.asset.spawnPointNames.Add(gameObject.name);
+        Root.asset.spawnPointNames.Add(DesiredName(Root.asset.spawnPointNames.Count));
     }
     public override void OnDeregister()
     {
@@ -64,7 +75,7 @@ public class SpawnPoint : RoomActor
     {
         if (!Root.Spawns.Contains(this)) return;
         while (Root.asset.spawnPointNames.Count < Root.Spawns.IndexOf(this)) Root.asset.spawnPointNames.Add("");
-        Root.asset.spawnPointNames[Root.Spawns.IndexOf(this)] = gameObject.name;
+        Root.asset.spawnPointNames[Root.Spawns.IndexOf(this)] = DesiredName(Root.Spawns.IndexOf(this));
     }
 #endif
 

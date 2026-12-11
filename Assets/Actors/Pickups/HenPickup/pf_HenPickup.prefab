@@ -184,10 +184,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 646e184b8e9d6984cba389444f61f5b0,
         type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7206182410479038278}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 646e184b8e9d6984cba389444f61f5b0,
-        type: 3}
-      insertIndex: -1
       addedObject: {fileID: 2234068968355659516}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 646e184b8e9d6984cba389444f61f5b0,
         type: 3}
@@ -204,28 +200,6 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 2929920838364419601}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &7206182410479038278
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2623420086269307712}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7d159a10ef155f64bbbdc73cec17c57e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  henName: INSERT_HEN_NAME_HERE
-  worldChange: {fileID: 2357636761488734058, guid: 546d60c46cc1b4c4fb90fec693b180d8,
-    type: 2}
-  ammoCount: 1
-  hintString: Mama has joined your party! Egg Ammo +1
-  interactEvent:
-    _PersistentCalls:
-    - _Target: {fileID: 2312453300873340846}
-      _MemberName: Play
-      _PersistentArguments: []
 --- !u!135 &2234068968355659516
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -291,6 +265,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RageRooster.Entities.Collectibles.Hen
   ID: 
+  henName: INSERT_HEN_NAME_HERE
+  ammoCount: 1
 --- !u!4 &3396719106354098682 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 646e184b8e9d6984cba389444f61f5b0,

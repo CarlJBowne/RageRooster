@@ -154,7 +154,7 @@ public class SceneSO : ScriptableObject
     {
         UnityEngine.Object x = EditorUtility.InstanceIDToObject(instanceID);
         if (x is not SceneSO scene) return false;
-        UnityEditor.SceneManagement.EditorSceneManager.LoadScene(scene.Scene);
+        UnityEditor.SceneManagement.EditorSceneManager.OpenScene(scene.Scene);
             return true;
     }
 #endif

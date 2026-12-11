@@ -187,7 +187,6 @@ namespace RageRooster.Player
         }
 
         internal static event Action onRespawn;
-        internal static event Action onMovingUpdate;
 
         #endregion
     }

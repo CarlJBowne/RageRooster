@@ -14,7 +14,7 @@ public class HintPickup : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other != RageRooster.Services.Player.Collider) return;
+        if (!Gameplay.Active || other != RageRooster.Services.Player.Collider) return;
         HUD.ShowHint(hintString);
     }
 }

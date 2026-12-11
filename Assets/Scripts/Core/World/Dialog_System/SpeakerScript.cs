@@ -16,6 +16,7 @@ using System;
 using static RageRooster.Services;
 using RageRooster;
 using RageRooster.Core;
+using RageRooster.Core.Save;
 
 [RequireComponent(typeof(DialogueAudio))]
 [RequireComponent(typeof(Animator))]
@@ -42,12 +43,16 @@ public class SpeakerScript : MonoBehaviour
 
     public UltEvents.UltEvent<string> onActionTrigger;
 
+    public FlagClient<bool> convoFinishedSave;
+
     void Start()
     {
+        if (!Gameplay.Active) return;
         dialogueAudio = GetComponent<DialogueAudio>();
         animator = GetComponent<Animator>();
         animatedText = ConversationManager.instance.animatedText;
         animatedText.onAction.AddListener((action) => SetAction(action));
+        if (convoFinishedSave.TryGet(out bool v) && v) currentConversationIndex = dialogue.conversationBlock.Count - 1;
     }
     public void EmotionChanger(Emotion e)
     {
@@ -65,7 +70,7 @@ public class SpeakerScript : MonoBehaviour
             return;
 
         onActionTrigger?.Invoke(action);
-        
+
     }
 
     public void PlayParticle(string x)

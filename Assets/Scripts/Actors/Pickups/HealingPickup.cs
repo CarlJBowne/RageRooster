@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using Assets.Scripts.Actors.Pickups;
+using RageRooster.Core;
 using UnityEngine;
 
 namespace Assets.Scripts.Actors
@@ -14,7 +15,7 @@ namespace Assets.Scripts.Actors
 
         private void OnTriggerEnter(Collider other)
         {
-            if (other != RageRooster.Services.Player.Collider) return;
+            if (!Gameplay.Active || other != RageRooster.Services.Player.Collider) return;
             gameObject.SetActive(false);
         }
     }

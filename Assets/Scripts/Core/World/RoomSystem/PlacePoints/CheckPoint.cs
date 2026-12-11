@@ -1,6 +1,7 @@
-using RageRooster.Core.Save;
 using System.Collections;
 using System.Collections.Generic;
+using RageRooster.Core;
+using RageRooster.Core.Save;
 using UnityEngine;
 using static RageRooster.Services;
 
@@ -32,7 +33,7 @@ public class CheckPoint : MonoBehaviour
     }
     private void OnTriggerEnter(Collider other)
     {
-        if (Player.Owns(other)) return;
+        if (!Gameplay.Active || other != Player.Collider) return;
 
         spawnPoint.SetAsReturnLocation();
         if (deathCheckpoint) SaveData.SaveToDeathData();

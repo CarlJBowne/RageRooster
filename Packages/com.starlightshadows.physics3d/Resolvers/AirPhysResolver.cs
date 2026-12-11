@@ -87,8 +87,8 @@ namespace SLS.Physics3D
                 break;
                 case AnchorPoint.Angle.Ceiling: 
                     Print(() => $"Hit a ceiling, normal: {hit.normal}. BONK.");
-                    Body.Velocity.y = 0;
-                    stepVelocity.y = 0;
+                    Body.Velocity.y = -.005f;
+                    stepVelocity.y = -.005f;
                 break;
                 default: throw new System.Exception($"Unknown AnchorPoint.Type {hit.angle} for normal {hit.normal}");
             }

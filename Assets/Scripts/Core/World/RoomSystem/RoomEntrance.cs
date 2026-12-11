@@ -82,7 +82,7 @@ namespace RageRooster.Core.World
 
         public void OnTriggerEnter(Collider other)
         {
-            if (other != IPlayer.Get?.Collider || Root.asset == RoomManager.currentRoom) return;
+            if (!Gameplay.Active || other != IPlayer.Get?.Collider || Root.asset == RoomManager.currentRoom) return;
             RoomManager.EnterRoom(Root.asset);
             if (spawnPoint != null)
             {
@@ -204,7 +204,7 @@ namespace RageRooster.Core.World
         /// Packaged data about this entrance to be saved into a <see cref="RoomAsset"/>.
         /// </summary>
         [System.Serializable]
-        public struct Data
+        public class Data 
         {
             public Vector3 point;
             public Vector3 direction;
@@ -224,10 +224,10 @@ namespace RageRooster.Core.World
 
             public void UpdateDistance()
             {
-                Vector3 player = IgnoreVertical(IPlayer.Get?.Position ?? Vector3.zero);
-
-                float DOT = Vector3.Dot(point - (IPlayer.Get?.Position ?? Vector3.zero), direction);
-                distanceSquared = Vector3.SqrMagnitude((IPlayer.Get?.Position ?? Vector3.zero) - point);
+                Vector3 player = IPlayer.Get?.Position ?? Vector3.zero;
+                Vector3 offset = IgnoreVertical(point - player);
+                distanceSquared = offset.sqrMagnitude;
+                float DOT = Vector3.Dot(offset, direction);
 
                 if (DOT > 0)
                 {
