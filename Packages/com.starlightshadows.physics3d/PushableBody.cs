@@ -10,9 +10,8 @@ namespace SLS.Physics
     [RequireComponent(typeof(MovementBody))]
     public class PushableBody : MonoBehaviour, IPushable
     {
-        public MovementBody Body { get; private set; }
+        [field: SerializeField] public MovementBody Body { get; private set; }
         [field: SerializeField] public int PushPriority { get; set; } = 0;
-        [field: SerializeField] public float PushResistance { get; set; } = .5f;
 
         public IPushable active { get; private set; }
         private bool blockedThisFrame = false;
@@ -37,9 +36,9 @@ namespace SLS.Physics
             else if (source.PushPriority < PushPriority || source.PushPriority == 0f) targetShare = 0f;
             else
             {
-                float sourceWeight = 1f / source.PushResistance;
-                float targetWeight = 1f / PushResistance;
-                targetShare = sourceWeight / (sourceWeight + targetWeight);
+                float sourceMass = source.Body.RB.mass;
+                float targetMass = Body.RB.mass;
+                targetShare = sourceMass / (sourceMass + targetMass);
             }
 
             acceptedDistance = Mathf.Max(0f, distance * Mathf.Clamp01(targetShare));
@@ -91,21 +90,23 @@ namespace SLS.Physics
 
                 return;
             }
-
-            if (!collision.anchorPoint.collider.TryGetComponent(out Rigidbody rb)) return;
-
-            Vector3 relativeVelocity = Body.Velocity.Global - rb.linearVelocity;
-
-            float impact = Mathf.Max(0f, Vector3.Dot(relativeVelocity, direction));
-
-            if (rb.isKinematic)
+            else if (collision.anchorPoint.collider.TryGetComponent(out Rigidbody rb))
             {
-                rb.MovePosition(rb.position + direction * distance);
-                collision.hit = false;
-            }
-            else
-            {
-                rb.AddForceAtPosition(direction * impact * PushResistance, collision.anchorPoint.point, ForceMode.Impulse);
+                Vector3 relativeVelocity = Body.Velocity.Global - rb.linearVelocity;
+
+                float impact = Mathf.Max(0f, Vector3.Dot(relativeVelocity, direction));
+
+                if (rb.isKinematic)
+                {
+                    rb.MovePosition(rb.position + direction * distance);
+                    collision.hit = false;
+                }
+                else
+                {
+                    float sourceMass = Body.RB.mass;
+                    float reducedMass = sourceMass * rb.mass / (sourceMass + rb.mass);
+                    rb.AddForceAtPosition(direction * impact * reducedMass, collision.anchorPoint.point, ForceMode.Impulse);
+                }
             }
         }
         public void Override(IPushable Override, bool remove = false)

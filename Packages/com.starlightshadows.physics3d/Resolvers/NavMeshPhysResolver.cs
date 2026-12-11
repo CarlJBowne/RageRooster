@@ -121,6 +121,8 @@ namespace SLS.Physics3D
 
         public override bool TryEnter(ref PhysicsResolver result)
         {
+            if (result == this) return false;
+
             bool navFound = NavMesh.SamplePosition(Position, out NavMeshHit sampleHit, detectionRange, Agent.areaMask);
             Vector3 distance = Position - sampleHit.position;
 

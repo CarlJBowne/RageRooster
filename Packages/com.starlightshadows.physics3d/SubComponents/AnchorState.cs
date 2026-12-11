@@ -105,6 +105,8 @@ namespace SLS.Physics3D
                 CurrentMovingAnchor?.AddBody(Body);
             }
 
+            if (standable && wasntAnchored) Body.Velocity.u = 0;
+
             if (newResolver) Body.SelectResolver(newResolver);
             else if (standable) Body.SelectResolver(Body.groundResolver);
 
@@ -211,7 +213,7 @@ namespace SLS.Physics3D
         /// <param name="tempOrigin">An optional temporary origin to perform the sweep from instead of the current RB position.</param>
         /// <param name="queryTriggerInteraction">Whether the sweep should hit trigger colliders. Defaults to Ignore.</param>
         /// <returns>True if the sweep detected a collider, otherwise false.</returns>
-        public bool SweepStandable(Vector3 offset, out PhysicsSweep hit, float? buffer = null, Vector3? tempOrigin = null, QueryTriggerInteraction queryTriggerInteraction = QueryTriggerInteraction.Ignore) => 
+        public bool SweepStandable(Vector3 offset, out PhysicsSweep hit, float? buffer = null, Vector3? tempOrigin = null, QueryTriggerInteraction queryTriggerInteraction = QueryTriggerInteraction.Ignore) =>
             Body.Sweep(offset, out hit, false, buffer, tempOrigin, queryTriggerInteraction) && Standable(hit.normal);
         /// <summary>
         /// Performs a sweep test using the internal Rigidbody to determine whether this
@@ -275,10 +277,10 @@ namespace SLS.Physics3D
         public event Action<AnchorState, bool, bool> OnAnchor;
         public event Action<AnchorState> OnDeAnchor;
 
-        public EventTicket SubscribeOnAnchor(Action<AnchorState, bool, bool> result, bool now = true) 
-            => new(()=>OnAnchor+=result, ()=>OnAnchor-=result, now);
-        public EventTicket SubscribeOnDeAnchor(Action<AnchorState> result, bool now = true) 
-            => new(()=> OnDeAnchor += result, ()=> OnDeAnchor -= result, now);
+        public EventTicket SubscribeOnAnchor(Action<AnchorState, bool, bool> result, bool now = true)
+            => new(() => OnAnchor += result, () => OnAnchor -= result, now);
+        public EventTicket SubscribeOnDeAnchor(Action<AnchorState> result, bool now = true)
+            => new(() => OnDeAnchor += result, () => OnDeAnchor -= result, now);
 
     }
 

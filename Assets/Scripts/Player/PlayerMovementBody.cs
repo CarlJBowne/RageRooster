@@ -90,6 +90,9 @@ namespace RageRooster.Player
 
         protected override void FixedUpdate()
         {
+            if (DISABLE_PHYSICS_BODIES) return;
+            if (Resolver == null) return;
+
             if (Velocity != null && Player.Active && Player.Animator != null)
                 Player.Animator.SetFloat(CurrentSpeedHash, Velocity.magnitudeH);
             if (PlayerStats.Active != null && PlayerStats.Active.d_moonJump && Input.Jump.IsPressed()) Velocity.u = 10f;

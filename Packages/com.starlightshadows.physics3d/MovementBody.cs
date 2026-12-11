@@ -29,13 +29,14 @@ namespace SLS.Physics3D
         protected virtual void FixedUpdate()
         {
             if (DISABLE_PHYSICS_BODIES) return;
+            if (Resolver == null) return;
 
 #if UNITY_EDITOR
-            if (Debug.DisplayDebugString)
-            {
-                Debug.ResetDebugString();
-                //DebugRR.DebugTextOverlay.ClearText();
-            }
+                if (Debug.DisplayDebugString)
+                {
+                    Debug.ResetDebugString();
+                    //DebugRR.DebugTextOverlay.ClearText();
+                }
             if (Debug.DisplaySweeps) Debug.ClearSweeps();
 #endif
 
@@ -263,6 +264,7 @@ namespace SLS.Physics3D
             RB.detectCollisions = true;
             RB.useGravity = false;
             Collider.enabled = true;
+            if (NavAgent != null) NavAgent.enabled = true;
             SelectGroundResolver();
         }
         void OnDisable()
@@ -271,7 +273,7 @@ namespace SLS.Physics3D
             RB.detectCollisions = false;
             RB.useGravity = false;
             Collider.enabled = false;
-            NavAgent.enabled = false;
+            if(NavAgent != null) NavAgent.enabled = false;
             SelectResolver(null);
         }
 
@@ -342,10 +344,10 @@ namespace SLS.Physics3D
         /// <param name="collision">Collision information provided by Unity.</param>
         protected virtual void OnCollisionEnter(Collision collision)
         {
-            ContactPoint contact = collision.GetContact(0);
-            if (Anchor.Airborne && Anchor.Rising && Direction.Angle(contact.normal) is AnchorPoint.Angle.Ceiling)
-                Velocity.y = 0;
-            else Anchor.Land(contact);
+            //ContactPoint contact = collision.GetContact(0);
+            //if (Anchor.Airborne && Anchor.Rising && Direction.Angle(contact.normal) is AnchorPoint.Angle.Ceiling)
+            //    Velocity.y = 0;
+            //else Anchor.Land(contact);
         }
 
         /// <summary>
@@ -375,7 +377,7 @@ namespace SLS.Physics3D
         }
 
         public virtual void CollisionOverride(ref PhysicsSweep payload)
-        {for (int i = 0; i < collisionOverrides.Count; i++) collisionOverrides[i].CollisionOverride(ref payload);}
+        { for (int i = 0; i < collisionOverrides.Count; i++) collisionOverrides[i].CollisionOverride(ref payload); }
 
         public List<ICollisionOverride> collisionOverrides { get; private set; } = new();
 

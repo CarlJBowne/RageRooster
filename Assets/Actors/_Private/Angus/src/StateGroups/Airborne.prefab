@@ -189,6 +189,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: SLS.StateMachineH.Runtime::SLS.StateMachineH.Signals.SignalNode
   <State>k__BackingField: {fileID: 8395760873617269010}
+  CoreComp: {fileID: 0}
   signals:
     serializedHashes: e67a3208a8930d78
     serializedKeys:
@@ -205,7 +206,6 @@ MonoBehaviour:
         _PersistentArguments: []
   blockParentNodes: 0
   blockGlobalNode: 0
-  manager: {fileID: 0}
 --- !u!114 &6629368088483672917
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -219,6 +219,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: SLS.StateMachineH.Runtime::SLS.StateMachineH.StateAnimator
   <State>k__BackingField: {fileID: 8395760873617269010}
+  CoreComp: {fileID: 0}
   action:
     type: 3
     NameID: Gliding
@@ -229,7 +230,6 @@ MonoBehaviour:
     intValue: 0
     boolValue: 0
   doWhenNotFinal: 0
-  <Animator>k__BackingField: {fileID: 0}
 --- !u!1 &439532856085778822
 GameObject:
   m_ObjectHideFlags: 0
@@ -376,6 +376,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: SLS.StateMachineH.Runtime::SLS.StateMachineH.Signals.SignalNode
   <State>k__BackingField: {fileID: 1501509694756331304}
+  CoreComp: {fileID: 0}
   signals:
     serializedHashes: e67a3208
     serializedKeys:
@@ -387,7 +388,6 @@ MonoBehaviour:
         _PersistentArguments: []
   blockParentNodes: 0
   blockGlobalNode: 0
-  manager: {fileID: 0}
 --- !u!114 &1479714461525533560
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -401,6 +401,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: SLS.StateMachineH.Runtime::SLS.StateMachineH.StateAnimator
   <State>k__BackingField: {fileID: 1501509694756331304}
+  CoreComp: {fileID: 0}
   action:
     type: 3
     NameID: Jump
@@ -411,7 +412,6 @@ MonoBehaviour:
     intValue: 0
     boolValue: 0
   doWhenNotFinal: 0
-  <Animator>k__BackingField: {fileID: 0}
 --- !u!1 &617782207937767042
 GameObject:
   m_ObjectHideFlags: 0
@@ -569,6 +569,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: SLS.StateMachineH.Runtime::SLS.StateMachineH.Signals.SignalNode
   <State>k__BackingField: {fileID: 4637717981930095470}
+  CoreComp: {fileID: 0}
   signals:
     serializedHashes: e67a3208883f1df4
     serializedKeys:
@@ -585,7 +586,6 @@ MonoBehaviour:
         _PersistentArguments: []
   blockParentNodes: 0
   blockGlobalNode: 0
-  manager: {fileID: 0}
 --- !u!114 &2771600591314206733
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -599,6 +599,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: SLS.StateMachineH.Runtime::SLS.StateMachineH.StateAnimator
   <State>k__BackingField: {fileID: 4637717981930095470}
+  CoreComp: {fileID: 0}
   action:
     type: 3
     NameID: Falling
@@ -609,7 +610,6 @@ MonoBehaviour:
     intValue: 0
     boolValue: 0
   doWhenNotFinal: 0
-  <Animator>k__BackingField: {fileID: 0}
 --- !u!1 &816272236132542090
 GameObject:
   m_ObjectHideFlags: 0
@@ -914,6 +914,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: SLS.StateMachineH.Runtime::SLS.StateMachineH.Signals.SignalNode
   <State>k__BackingField: {fileID: 1011226270160650039}
+  CoreComp: {fileID: 0}
   signals:
     serializedHashes: e67a3208299535af
     serializedKeys:
@@ -930,7 +931,6 @@ MonoBehaviour:
         _PersistentArguments: []
   blockParentNodes: 0
   blockGlobalNode: 0
-  manager: {fileID: 0}
 --- !u!114 &8365462211113000279
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -944,6 +944,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: SLS.StateMachineH.Runtime::SLS.StateMachineH.StateAnimator
   <State>k__BackingField: {fileID: 1011226270160650039}
+  CoreComp: {fileID: 0}
   action:
     type: 3
     NameID: Fall
@@ -954,7 +955,6 @@ MonoBehaviour:
     intValue: 0
     boolValue: 0
   doWhenNotFinal: 0
-  <Animator>k__BackingField: {fileID: 0}
 --- !u!1 &2916739586709754898
 GameObject:
   m_ObjectHideFlags: 0
@@ -1027,7 +1027,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SLS.StateMachineH.Timelines.TimedMovementAffector
   <State>k__BackingField: {fileID: 7024526740484287390}
-  timeline: {fileID: 0}
+  CoreComp: {fileID: 0}
   minForwardMovementCurve:
     serializedVersion: 2
     m_Curve:
@@ -1237,7 +1237,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: SLS.StateMachineH.Runtime::SLS.StateMachineH.Timelines.TimedEvents
   <State>k__BackingField: {fileID: 7024526740484287390}
-  timeline: {fileID: 0}
+  CoreComp: {fileID: 0}
   events:
   - time: 0
     output:
@@ -1310,6 +1310,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: SLS.StateMachineH.Runtime::SLS.StateMachineH.Signals.SignalNode
   <State>k__BackingField: {fileID: 7024526740484287390}
+  CoreComp: {fileID: 0}
   signals:
     serializedHashes: e67a3208
     serializedKeys:
@@ -1324,7 +1325,6 @@ MonoBehaviour:
         _PersistentArguments: []
   blockParentNodes: 0
   blockGlobalNode: 0
-  manager: {fileID: 0}
 --- !u!114 &6210140739433462981
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1338,6 +1338,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: SLS.StateMachineH.Runtime::SLS.StateMachineH.StateAnimator
   <State>k__BackingField: {fileID: 7024526740484287390}
+  CoreComp: {fileID: 0}
   action:
     type: 0
     NameID: DamageFall
@@ -1348,7 +1349,6 @@ MonoBehaviour:
     intValue: 0
     boolValue: 0
   doWhenNotFinal: 0
-  <Animator>k__BackingField: {fileID: 0}
 --- !u!1 &3113314633541517961
 GameObject:
   m_ObjectHideFlags: 0
@@ -1493,6 +1493,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: SLS.StateMachineH.Runtime::SLS.StateMachineH.Signals.SignalNode
   <State>k__BackingField: {fileID: 3529526253282525060}
+  CoreComp: {fileID: 0}
   signals:
     serializedHashes: e67a3208
     serializedKeys:
@@ -1504,7 +1505,6 @@ MonoBehaviour:
         _PersistentArguments: []
   blockParentNodes: 0
   blockGlobalNode: 0
-  manager: {fileID: 0}
 --- !u!1 &3790663332190546319
 GameObject:
   m_ObjectHideFlags: 0
@@ -1691,6 +1691,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: SLS.StateMachineH.Runtime::SLS.StateMachineH.StateAnimator
   <State>k__BackingField: {fileID: 1247436238169980682}
+  CoreComp: {fileID: 0}
   action:
     type: 3
     NameID: Jump
@@ -1701,7 +1702,6 @@ MonoBehaviour:
     intValue: 0
     boolValue: 0
   doWhenNotFinal: 0
-  <Animator>k__BackingField: {fileID: 0}
 --- !u!1 &7528583416864627185
 GameObject:
   m_ObjectHideFlags: 0
@@ -1833,7 +1833,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SLS.StateMachineH.Timelines.TimedMovementAffector
   <State>k__BackingField: {fileID: 807646966660005945}
-  timeline: {fileID: 0}
+  CoreComp: {fileID: 0}
   minForwardMovementCurve:
     serializedVersion: 2
     m_Curve:
@@ -2007,7 +2007,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: SLS.StateMachineH.Runtime::SLS.StateMachineH.Timelines.TimedEvents
   <State>k__BackingField: {fileID: 807646966660005945}
-  timeline: {fileID: 0}
+  CoreComp: {fileID: 0}
   events:
   - time: 0
     output:
@@ -2089,11 +2089,10 @@ MonoBehaviour:
   <Children>k__BackingField:
   - {fileID: 2559980278779774860}
   - {fileID: 8395760873617269010}
+  - {fileID: 807646966660005945}
   - {fileID: 4637717981930095470}
   - {fileID: 1247436238169980682}
   - {fileID: 3529526253282525060}
-  - {fileID: 3529526253282525060}
-  - {fileID: 7024526740484287390}
   - {fileID: 7024526740484287390}
   - {fileID: 6630248294840171137}
 --- !u!1001 &5565255872671624273

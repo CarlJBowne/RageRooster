@@ -65,7 +65,8 @@ namespace SLS.Physics3D
         /// </summary>
         public virtual bool TryEnter(ref PhysicsResolver result)
         {
-            result = this;
+            if (result == this) return false;
+            result = this; 
             return true;
         }
         /// <summary>

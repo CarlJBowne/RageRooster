@@ -16,7 +16,6 @@ namespace SLS.Physics3D
         public MovementBody Body { get; }
         public IPushable active { get; }
         int PushPriority { get; }
-        float PushResistance { get; }
         bool RecievePush(IPushable source, Vector3 direction, float distance, out float acceptedDistance);
     }
 }

@@ -12,6 +12,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using static RageRooster.Services;
 
+[UnityEngine.DefaultExecutionOrder(ExecutionOrders.UI)]
 public class PauseMenu : RageRooster.Core.PauseMenu
 {
 
@@ -31,6 +32,7 @@ public class PauseMenu : RageRooster.Core.PauseMenu
     protected override void OnOpen()
     {
         base.OnOpen();
+        Time.timeScale = 0;
         DoStatic.OnPause();
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
@@ -38,10 +40,13 @@ public class PauseMenu : RageRooster.Core.PauseMenu
     protected override void OnClose()
     {
         base.OnClose();
+        Time.timeScale = 1f;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         DoStatic.OnUnPause();
     }
+
+
 
     public void QuitGame()
     {

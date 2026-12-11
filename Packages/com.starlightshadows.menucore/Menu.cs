@@ -69,7 +69,7 @@ namespace SLS.MenuCore
 
         public void Close(bool stopOverride = false)
         {
-            if (!stopOverride || closeOverride == null) Menu.Close(this);
+            if (!stopOverride || !closeOverride.HasCalls) Menu.Close(this);
             else closeOverride.Invoke();
         }
         public void TrueClose() => Close(false);

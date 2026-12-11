@@ -23,6 +23,7 @@ namespace RageRooster.Actors.Save.Collectibles
 
         private void OnTriggerEnter(Collider other)
         {
+            if (other != RageRooster.Services.Player.Collider) return;
             PlayerStats.Active.MaxAmmo += 1;
             Acquire();
             HUD.ShowHint(hintString);

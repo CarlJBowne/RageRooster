@@ -15,6 +15,11 @@ namespace SLS.Physics3D
         [Tooltip("Whether this resolver should automatically apply gravity each frame. If false, gravity must be applied manually by calling ApplyGravity().")]
         [SerializeField] bool autoApplyGravity = false;
 
+        public override bool TryEnter(ref PhysicsResolver result)
+        {
+            return base.TryEnter(ref result);
+        }
+
         public override void Move(Vector3 stepVelocity)
         {
             if (stepVelocity == Vector3.zero) return;
