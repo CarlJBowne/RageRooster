@@ -376173,7 +376173,7 @@ MonoBehaviour:
       mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089","$version":"A"},"$version":"A"},{"name":"PassageBlocks","value":{"$content":[9,10],"$type":"System.Collections.Generic.List`1[[UnityEngine.GameObject,
       UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]"},"typeHandle":{"Identification":"System.Collections.Generic.List`1[[UnityEngine.GameObject,
       UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]],
-      mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089","$version":"A"},"$version":"A"},{"name":"PlayerTriggers","value":{"$content":[11,12,13],"$type":"System.Collections.Generic.List`1[[UnityEngine.GameObject,
+      mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089","$version":"A"},"$version":"A"},{"name":"PlayerTriggers","value":{"$content":[11,12],"$type":"System.Collections.Generic.List`1[[UnityEngine.GameObject,
       UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]"},"typeHandle":{"Identification":"System.Collections.Generic.List`1[[UnityEngine.GameObject,
       UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]],
       mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089","$version":"A"},"$version":"A"}],"$version":"A"},"$version":"A"}}'
@@ -376190,7 +376190,6 @@ MonoBehaviour:
     - {fileID: 5297981666365246341}
     - {fileID: 5297981666365246340}
     - {fileID: 5297981666365246343}
-    - {fileID: 1722118030}
     - {fileID: 1722118029}
 --- !u!114 &1507381848
 MonoBehaviour:
@@ -437976,12 +437975,6 @@ PrefabInstance:
 --- !u!1 &1722118029 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6671254288639510600, guid: 003760916c27556478dabff57bfdc7e0,
-    type: 3}
-  m_PrefabInstance: {fileID: 5297981666365246339}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &1722118030 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4931101449656893067, guid: 003760916c27556478dabff57bfdc7e0,
     type: 3}
   m_PrefabInstance: {fileID: 5297981666365246339}
   m_PrefabAsset: {fileID: 0}
@@ -523946,6 +523939,56 @@ PrefabInstance:
         type: 3}
       propertyPath: _current
       value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 152818659551315348, guid: 003760916c27556478dabff57bfdc7e0,
+        type: 3}
+      propertyPath: phase2Event._PersistentCalls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 152818659551315348, guid: 003760916c27556478dabff57bfdc7e0,
+        type: 3}
+      propertyPath: phase3Event._PersistentCalls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 152818659551315348, guid: 003760916c27556478dabff57bfdc7e0,
+        type: 3}
+      propertyPath: phase2Event._PersistentCalls.Array.data[0]._Target
+      value: 
+      objectReference: {fileID: 5297981666365246341}
+    - target: {fileID: 152818659551315348, guid: 003760916c27556478dabff57bfdc7e0,
+        type: 3}
+      propertyPath: phase3Event._PersistentCalls.Array.data[0]._Target
+      value: 
+      objectReference: {fileID: 1507381833}
+    - target: {fileID: 152818659551315348, guid: 003760916c27556478dabff57bfdc7e0,
+        type: 3}
+      propertyPath: phase2Event._PersistentCalls.Array.data[0]._MemberName
+      value: SetActive
+      objectReference: {fileID: 0}
+    - target: {fileID: 152818659551315348, guid: 003760916c27556478dabff57bfdc7e0,
+        type: 3}
+      propertyPath: phase3Event._PersistentCalls.Array.data[0]._MemberName
+      value: SetActive
+      objectReference: {fileID: 0}
+    - target: {fileID: 152818659551315348, guid: 003760916c27556478dabff57bfdc7e0,
+        type: 3}
+      propertyPath: phase2Event._PersistentCalls.Array.data[0]._PersistentArguments.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 152818659551315348, guid: 003760916c27556478dabff57bfdc7e0,
+        type: 3}
+      propertyPath: phase3Event._PersistentCalls.Array.data[0]._PersistentArguments.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 152818659551315348, guid: 003760916c27556478dabff57bfdc7e0,
+        type: 3}
+      propertyPath: phase2Event._PersistentCalls.Array.data[0]._PersistentArguments.Array.data[0]._Type
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 152818659551315348, guid: 003760916c27556478dabff57bfdc7e0,
+        type: 3}
+      propertyPath: phase3Event._PersistentCalls.Array.data[0]._PersistentArguments.Array.data[0]._Type
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 244707401499803438, guid: 003760916c27556478dabff57bfdc7e0,
         type: 3}
