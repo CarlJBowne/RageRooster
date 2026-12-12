@@ -28,7 +28,11 @@ namespace SLS.Physics3D
             {
                 if (altGroundResolver && altGroundResolver.TryEnter(ref result)) return true;
                 else if (result && result != this && result.TryEnter(ref result)) return false;
-                else if (Body.airResolver && Body.airResolver.TryEnter(ref result)) return true;
+                else if (Body.airResolver && Body.airResolver.TryEnter(ref result))
+                {
+                    Body.WalkOff();
+                    return true;
+                }
             }
             return base.TryEnter(ref result);
         }
