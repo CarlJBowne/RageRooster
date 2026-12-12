@@ -355,6 +355,7 @@ GameObject:
   - component: {fileID: 6328031082010280587}
   - component: {fileID: 3941225653291784218}
   - component: {fileID: 5308702871419483742}
+  - component: {fileID: 1238817512199179284}
   - component: {fileID: 4050968043308300902}
   - component: {fileID: 2069593994508189260}
   - component: {fileID: 5813673675774806942}
@@ -481,13 +482,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: SLS.StateMachineH.Runtime::SLS.StateMachineH.Signals.SignalManager
   <State>k__BackingField: {fileID: 8455434200384702600}
+  CoreComp: {fileID: 2472513421387103827}
   signals:
     serializedHashes: 
     serializedKeys: []
     serializedValues: []
   blockParentNodes: 0
   blockGlobalNode: 0
-  manager: {fileID: 2472513421387103827}
   queueSignals: 1
 --- !u!114 &6328031082010280587
 MonoBehaviour:
@@ -525,7 +526,7 @@ MonoBehaviour:
   <defaultCheckBuffer>k__BackingField: 0.1
   <RB>k__BackingField: {fileID: 1838944232945776554}
   <Collider>k__BackingField: {fileID: 598530174602593461}
-  <NavAgent>k__BackingField: {fileID: 0}
+  <NavAgent>k__BackingField: {fileID: 1755664598433715571}
   <Velocity>k__BackingField:
     allowBackwards: 1
     lookVelocity: 0
@@ -544,6 +545,7 @@ MonoBehaviour:
     JumpMarkerPos3: {x: 0, y: 0, z: 0}
     DisplayClosestNavEdge: 0
   bonkThreshold: 15
+  moveUpdateThresholdSqr: 4
 --- !u!114 &5308702871419483742
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -557,6 +559,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: SLS.Physics.3D::SLS.Physics3D.MovingBodyHelper
   _movingBody: {fileID: 3941225653291784218}
+--- !u!114 &1238817512199179284
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2950555048310845610}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df6578a1ac9df71418fbb5d962df6c61, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SLS.Physics3D::SLS.Physics.PushableBody
+  <Body>k__BackingField: {fileID: 3941225653291784218}
+  <PushPriority>k__BackingField: 5
 --- !u!114 &4050968043308300902
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -570,9 +586,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RageRooster.Physics.NavMeshPhysResolver
   <Body>k__BackingField: {fileID: 3941225653291784218}
-  lockToNavMesh: 1
+  lockToNavMesh: 0
   <detectionRange>k__BackingField: 0.35
   <altGroundResolver>k__BackingField: {fileID: 2069593994508189260}
+  DoSecondarySweep: 1
 --- !u!114 &2069593994508189260
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -587,10 +604,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RageRooster.Physics.CollideAndSlidePhysResolver
   <Body>k__BackingField: {fileID: 3941225653291784218}
   checkBuffer: 0.1
-  downSnap: 0.08
+  downSnap: {x: 0.005, y: 0.1}
   validGroundMask:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 33921
   <altGroundResolver>k__BackingField: {fileID: 0}
 --- !u!114 &5813673675774806942
 MonoBehaviour:
@@ -616,7 +633,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2950555048310845610}
   serializedVersion: 5
-  m_Mass: 1
+  m_Mass: 15
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -648,7 +665,7 @@ CapsuleCollider:
     m_Bits: 16384
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
@@ -872,7 +889,7 @@ MonoBehaviour:
     distanceAngleWeighting: 0.5
     viewColor: {r: 1, g: 0, b: 0, a: 1}
   rangedAimingRange:
-    front: {fileID: 0}
+    front: {fileID: 2494881031508191783}
     maxDistance: 20.021955
     maxAngle: 8.84509
     distanceAngleWeighting: 0.5
@@ -5596,6 +5613,11 @@ PrefabInstance:
       propertyPath: manager
       value: 
       objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 1089883442923026182, guid: e2f7aba649dedca4b89f601ebb61b048,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 2472513421387103827}
     - target: {fileID: 1171335048410009474, guid: e2f7aba649dedca4b89f601ebb61b048,
         type: 3}
       propertyPath: _EnableEvent._PersistentCalls.Array.data[0]._Target
@@ -5606,6 +5628,11 @@ PrefabInstance:
       propertyPath: _DisableEvent._PersistentCalls.Array.data[0]._Target
       value: 
       objectReference: {fileID: 4050968043308300902}
+    - target: {fileID: 1643158272793245414, guid: e2f7aba649dedca4b89f601ebb61b048,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 8579594802138283692}
     - target: {fileID: 1643158272793245414, guid: e2f7aba649dedca4b89f601ebb61b048,
         type: 3}
       propertyPath: animator
@@ -5621,6 +5648,11 @@ PrefabInstance:
       propertyPath: <Machine>k__BackingField
       value: 
       objectReference: {fileID: 8455434200384702600}
+    - target: {fileID: 2193479881383728799, guid: e2f7aba649dedca4b89f601ebb61b048,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 2193479881383728799, guid: e2f7aba649dedca4b89f601ebb61b048,
         type: 3}
       propertyPath: timeline
@@ -5643,6 +5675,11 @@ PrefabInstance:
       objectReference: {fileID: 8455434200384702600}
     - target: {fileID: 2850738824577715603, guid: e2f7aba649dedca4b89f601ebb61b048,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 8579594802138283692}
+    - target: {fileID: 2850738824577715603, guid: e2f7aba649dedca4b89f601ebb61b048,
+        type: 3}
       propertyPath: animator
       value: 
       objectReference: {fileID: 8579594802138283692}
@@ -5651,6 +5688,11 @@ PrefabInstance:
       propertyPath: <Animator>k__BackingField
       value: 
       objectReference: {fileID: 8579594802138283692}
+    - target: {fileID: 3110056931293756098, guid: e2f7aba649dedca4b89f601ebb61b048,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 3110056931293756098, guid: e2f7aba649dedca4b89f601ebb61b048,
         type: 3}
       propertyPath: timeline
@@ -5664,6 +5706,11 @@ PrefabInstance:
     - target: {fileID: 3110056931293756098, guid: e2f7aba649dedca4b89f601ebb61b048,
         type: 3}
       propertyPath: events.Array.data[1].output._PersistentCalls.Array.data[1]._Target
+      value: 
+      objectReference: {fileID: 8579594802138283692}
+    - target: {fileID: 3220535316224632551, guid: e2f7aba649dedca4b89f601ebb61b048,
+        type: 3}
+      propertyPath: CoreComp
       value: 
       objectReference: {fileID: 8579594802138283692}
     - target: {fileID: 3220535316224632551, guid: e2f7aba649dedca4b89f601ebb61b048,
@@ -5738,12 +5785,22 @@ PrefabInstance:
       objectReference: {fileID: 8455434200384702600}
     - target: {fileID: 4004323919866500631, guid: e2f7aba649dedca4b89f601ebb61b048,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 8579594802138283692}
+    - target: {fileID: 4004323919866500631, guid: e2f7aba649dedca4b89f601ebb61b048,
+        type: 3}
       propertyPath: animator
       value: 
       objectReference: {fileID: 8579594802138283692}
     - target: {fileID: 4004323919866500631, guid: e2f7aba649dedca4b89f601ebb61b048,
         type: 3}
       propertyPath: <Animator>k__BackingField
+      value: 
+      objectReference: {fileID: 8579594802138283692}
+    - target: {fileID: 4387801839377275430, guid: e2f7aba649dedca4b89f601ebb61b048,
+        type: 3}
+      propertyPath: CoreComp
       value: 
       objectReference: {fileID: 8579594802138283692}
     - target: {fileID: 4387801839377275430, guid: e2f7aba649dedca4b89f601ebb61b048,
@@ -5769,6 +5826,11 @@ PrefabInstance:
     - target: {fileID: 4942078533988777543, guid: e2f7aba649dedca4b89f601ebb61b048,
         type: 3}
       propertyPath: manager
+      value: 
+      objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 4942078533988777543, guid: e2f7aba649dedca4b89f601ebb61b048,
+        type: 3}
+      propertyPath: CoreComp
       value: 
       objectReference: {fileID: 2472513421387103827}
     - target: {fileID: 4942078533988777543, guid: e2f7aba649dedca4b89f601ebb61b048,
@@ -5823,6 +5885,11 @@ PrefabInstance:
       propertyPath: manager
       value: 
       objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 5691260395313301711, guid: e2f7aba649dedca4b89f601ebb61b048,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 2472513421387103827}
     - target: {fileID: 5784944828220155535, guid: e2f7aba649dedca4b89f601ebb61b048,
         type: 3}
       propertyPath: <Machine>k__BackingField
@@ -5866,6 +5933,11 @@ PrefabInstance:
       objectReference: {fileID: 8455434200384702600}
     - target: {fileID: 6271864699659219531, guid: e2f7aba649dedca4b89f601ebb61b048,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 6271864699659219531, guid: e2f7aba649dedca4b89f601ebb61b048,
+        type: 3}
       propertyPath: timeline
       value: 
       objectReference: {fileID: 6328031082010280587}
@@ -5887,6 +5959,11 @@ PrefabInstance:
     - target: {fileID: 7289157759891306616, guid: e2f7aba649dedca4b89f601ebb61b048,
         type: 3}
       propertyPath: manager
+      value: 
+      objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 7289157759891306616, guid: e2f7aba649dedca4b89f601ebb61b048,
+        type: 3}
+      propertyPath: CoreComp
       value: 
       objectReference: {fileID: 2472513421387103827}
     - target: {fileID: 7552008454371719954, guid: e2f7aba649dedca4b89f601ebb61b048,
@@ -5912,6 +5989,11 @@ PrefabInstance:
     - target: {fileID: 7884669103326257340, guid: e2f7aba649dedca4b89f601ebb61b048,
         type: 3}
       propertyPath: manager
+      value: 
+      objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 7884669103326257340, guid: e2f7aba649dedca4b89f601ebb61b048,
+        type: 3}
+      propertyPath: CoreComp
       value: 
       objectReference: {fileID: 2472513421387103827}
     - target: {fileID: 7884669103326257340, guid: e2f7aba649dedca4b89f601ebb61b048,
@@ -5946,6 +6028,11 @@ PrefabInstance:
       value: SLS.StateMachineH.State, SLS.StateMachineH, Version=0.0.0.0, Culture=neutral,
         PublicKeyToken=null
       objectReference: {fileID: 0}
+    - target: {fileID: 8141714247635047872, guid: e2f7aba649dedca4b89f601ebb61b048,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 8579594802138283692}
     - target: {fileID: 8141714247635047872, guid: e2f7aba649dedca4b89f601ebb61b048,
         type: 3}
       propertyPath: animator
@@ -7254,6 +7341,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 121150916561556258, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 121150916561556258, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
       propertyPath: timeline
       value: 
       objectReference: {fileID: 6328031082010280587}
@@ -7297,34 +7389,19 @@ PrefabInstance:
       propertyPath: <Machine>k__BackingField
       value: 
       objectReference: {fileID: 8455434200384702600}
-    - target: {fileID: 376499432679914711, guid: 1f67d09c767892146a20aa418605b718,
+    - target: {fileID: 457659689838000333, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
-      propertyPath: <Children>k__BackingField.Array.size
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 376499432679914711, guid: 1f67d09c767892146a20aa418605b718,
-        type: 3}
-      propertyPath: '<Children>k__BackingField.Array.data[2]'
+      propertyPath: CoreComp
       value: 
-      objectReference: {fileID: 3535598466089687471}
-    - target: {fileID: 376499432679914711, guid: 1f67d09c767892146a20aa418605b718,
-        type: 3}
-      propertyPath: '<Children>k__BackingField.Array.data[3]'
-      value: 
-      objectReference: {fileID: 8825319550039005944}
-    - target: {fileID: 376499432679914711, guid: 1f67d09c767892146a20aa418605b718,
-        type: 3}
-      propertyPath: '<Children>k__BackingField.Array.data[4]'
-      value: 
-      objectReference: {fileID: 3128425143757579932}
-    - target: {fileID: 376499432679914711, guid: 1f67d09c767892146a20aa418605b718,
-        type: 3}
-      propertyPath: '<Children>k__BackingField.Array.data[7]'
-      value: 
-      objectReference: {fileID: 7360835638495961879}
+      objectReference: {fileID: 8579594802138283692}
     - target: {fileID: 457659689838000333, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
       propertyPath: <Animator>k__BackingField
+      value: 
+      objectReference: {fileID: 8579594802138283692}
+    - target: {fileID: 580046521674752549, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
+      propertyPath: CoreComp
       value: 
       objectReference: {fileID: 8579594802138283692}
     - target: {fileID: 580046521674752549, guid: 1f67d09c767892146a20aa418605b718,
@@ -7342,6 +7419,16 @@ PrefabInstance:
       propertyPath: manager
       value: 
       objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 689599453913798314, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 691724561102693243, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 691724561102693243, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
       propertyPath: timeline
@@ -7387,6 +7474,11 @@ PrefabInstance:
     - target: {fileID: 713094118763280448, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
       propertyPath: manager
+      value: 
+      objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 713094118763280448, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
+      propertyPath: CoreComp
       value: 
       objectReference: {fileID: 2472513421387103827}
     - target: {fileID: 713094118763280448, guid: 1f67d09c767892146a20aa418605b718,
@@ -7456,6 +7548,11 @@ PrefabInstance:
       objectReference: {fileID: 8455434200384702600}
     - target: {fileID: 1230610824959793733, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 1230610824959793733, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
       propertyPath: timeline
       value: 
       objectReference: {fileID: 6328031082010280587}
@@ -7471,6 +7568,11 @@ PrefabInstance:
       objectReference: {fileID: 2472513421387103827}
     - target: {fileID: 1356533900990347494, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 1356533900990347494, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
       propertyPath: signals.serializedValues.Array.data[0]._PersistentCalls.Array.data[0]._Target
       value: 
       objectReference: {fileID: 2705532450450022910}
@@ -7481,9 +7583,19 @@ PrefabInstance:
       objectReference: {fileID: 2472513421387103827}
     - target: {fileID: 1469115620322854215, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 1469115620322854215, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
       propertyPath: signals.serializedValues.Array.data[0]._PersistentCalls.Array.data[0]._Target
       value: 
       objectReference: {fileID: 2705532450450022910}
+    - target: {fileID: 1479714461525533560, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 8579594802138283692}
     - target: {fileID: 1479714461525533560, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
       propertyPath: animator
@@ -7501,6 +7613,11 @@ PrefabInstance:
       objectReference: {fileID: 8455434200384702600}
     - target: {fileID: 1583604321315740819, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 1583604321315740819, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
       propertyPath: timeline
       value: 
       objectReference: {fileID: 6328031082010280587}
@@ -7512,6 +7629,11 @@ PrefabInstance:
     - target: {fileID: 1859478834773893080, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
       propertyPath: manager
+      value: 
+      objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 1859478834773893080, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
+      propertyPath: CoreComp
       value: 
       objectReference: {fileID: 2472513421387103827}
     - target: {fileID: 1859478834773893080, guid: 1f67d09c767892146a20aa418605b718,
@@ -7529,6 +7651,11 @@ PrefabInstance:
       propertyPath: signals.serializedValues.Array.data[0]._PersistentCalls.Array.data[2]._Target
       value: 
       objectReference: {fileID: 1988227033855750315}
+    - target: {fileID: 1934802817753725856, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 1934802817753725856, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
       propertyPath: timeline
@@ -7556,7 +7683,17 @@ PrefabInstance:
       objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 2130475098815487458, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 2130475098815487458, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
       propertyPath: timeline
+      value: 
+      objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 2193320878258685158, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
+      propertyPath: CoreComp
       value: 
       objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 2193320878258685158, guid: 1f67d09c767892146a20aa418605b718,
@@ -7586,6 +7723,11 @@ PrefabInstance:
       objectReference: {fileID: 2472513421387103827}
     - target: {fileID: 2444088268205545473, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 2444088268205545473, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
       propertyPath: signals.serializedValues.Array.data[0]._PersistentCalls.Array.data[0]._Target
       value: 
       objectReference: {fileID: 6639707481308094355}
@@ -7602,6 +7744,11 @@ PrefabInstance:
     - target: {fileID: 2544028973326734298, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
       propertyPath: <Animator>k__BackingField
+      value: 
+      objectReference: {fileID: 8579594802138283692}
+    - target: {fileID: 2552899697366570144, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
+      propertyPath: CoreComp
       value: 
       objectReference: {fileID: 8579594802138283692}
     - target: {fileID: 2552899697366570144, guid: 1f67d09c767892146a20aa418605b718,
@@ -7651,6 +7798,11 @@ PrefabInstance:
       objectReference: {fileID: 9056572636326184667}
     - target: {fileID: 2771600591314206733, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 8579594802138283692}
+    - target: {fileID: 2771600591314206733, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
       propertyPath: animator
       value: 
       objectReference: {fileID: 8579594802138283692}
@@ -7681,6 +7833,11 @@ PrefabInstance:
       objectReference: {fileID: 8455434200384702600}
     - target: {fileID: 3162589708708878567, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 3162589708708878567, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
       propertyPath: timeline
       value: 
       objectReference: {fileID: 6328031082010280587}
@@ -7691,12 +7848,22 @@ PrefabInstance:
       objectReference: {fileID: 8455434200384702600}
     - target: {fileID: 3359915548492288397, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 8579594802138283692}
+    - target: {fileID: 3359915548492288397, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
       propertyPath: animator
       value: 
       objectReference: {fileID: 8579594802138283692}
     - target: {fileID: 3359915548492288397, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
       propertyPath: <Animator>k__BackingField
+      value: 
+      objectReference: {fileID: 8579594802138283692}
+    - target: {fileID: 3368798367640136484, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
+      propertyPath: CoreComp
       value: 
       objectReference: {fileID: 8579594802138283692}
     - target: {fileID: 3368798367640136484, guid: 1f67d09c767892146a20aa418605b718,
@@ -7731,6 +7898,11 @@ PrefabInstance:
       objectReference: {fileID: 2472513421387103827}
     - target: {fileID: 3550344578505701829, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 3550344578505701829, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
       propertyPath: signals.serializedValues.Array.data[0]._PersistentCalls.Array.data[0]._Target
       value: 
       objectReference: {fileID: 2705532450450022910}
@@ -7759,6 +7931,16 @@ PrefabInstance:
       propertyPath: manager
       value: 
       objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 3850736816437868331, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 3885256151338111149, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 3885256151338111149, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
       propertyPath: timeline
@@ -7776,6 +7958,11 @@ PrefabInstance:
       objectReference: {fileID: 8455434200384702600}
     - target: {fileID: 4168451894698225127, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 4168451894698225127, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
       propertyPath: timeline
       value: 
       objectReference: {fileID: 6328031082010280587}
@@ -7791,9 +7978,19 @@ PrefabInstance:
       objectReference: {fileID: 8579594802138283692}
     - target: {fileID: 4302386510258900767, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 4302386510258900767, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
       propertyPath: timeline
       value: 
       objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 4551927954680934248, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 8579594802138283692}
     - target: {fileID: 4551927954680934248, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
       propertyPath: animator
@@ -7812,6 +8009,11 @@ PrefabInstance:
     - target: {fileID: 4592435890165707022, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
       propertyPath: manager
+      value: 
+      objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 4592435890165707022, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
+      propertyPath: CoreComp
       value: 
       objectReference: {fileID: 2472513421387103827}
     - target: {fileID: 4592435890165707022, guid: 1f67d09c767892146a20aa418605b718,
@@ -7866,7 +8068,17 @@ PrefabInstance:
       objectReference: {fileID: 8455434200384702600}
     - target: {fileID: 4961103563318608977, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 4961103563318608977, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
       propertyPath: timeline
+      value: 
+      objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 5234660518598623586, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
+      propertyPath: CoreComp
       value: 
       objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 5234660518598623586, guid: 1f67d09c767892146a20aa418605b718,
@@ -7909,6 +8121,16 @@ PrefabInstance:
       propertyPath: manager
       value: 
       objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 5415904685458086381, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 5683727050006862982, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 8579594802138283692}
     - target: {fileID: 5683727050006862982, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
       propertyPath: animator
@@ -7936,6 +8158,11 @@ PrefabInstance:
       objectReference: {fileID: 8579594802138283692}
     - target: {fileID: 5926484986226923727, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 5926484986226923727, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
       propertyPath: timeline
       value: 
       objectReference: {fileID: 6328031082010280587}
@@ -7944,6 +8171,11 @@ PrefabInstance:
       propertyPath: sourceEntity
       value: 
       objectReference: {fileID: 8455434200384702600}
+    - target: {fileID: 5964179678535911871, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 5964179678535911871, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
       propertyPath: timeline
@@ -7956,6 +8188,11 @@ PrefabInstance:
       objectReference: {fileID: 8455434200384702600}
     - target: {fileID: 6025759556596501557, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 6025759556596501557, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
       propertyPath: timeline
       value: 
       objectReference: {fileID: 6328031082010280587}
@@ -7964,6 +8201,11 @@ PrefabInstance:
       propertyPath: <Animator>k__BackingField
       value: 
       objectReference: {fileID: 8579594802138283692}
+    - target: {fileID: 6054682087282579511, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 6054682087282579511, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
       propertyPath: timeline
@@ -7991,9 +8233,19 @@ PrefabInstance:
       objectReference: {fileID: 2472513421387103827}
     - target: {fileID: 6121732997847841409, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 6121732997847841409, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
       propertyPath: signals.serializedValues.Array.data[0]._PersistentCalls.Array.data[0]._Target
       value: 
       objectReference: {fileID: 6639707481308094355}
+    - target: {fileID: 6210140739433462981, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 8579594802138283692}
     - target: {fileID: 6210140739433462981, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
       propertyPath: animator
@@ -8014,6 +8266,11 @@ PrefabInstance:
       propertyPath: manager
       value: 
       objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 6346205256111258861, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 2472513421387103827}
     - target: {fileID: 6409823606296276883, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
       propertyPath: timeline
@@ -8024,6 +8281,11 @@ PrefabInstance:
       propertyPath: transitions.Array.data[0].<TargetState>k__BackingField
       value: 
       objectReference: {fileID: 1532315573878087690}
+    - target: {fileID: 6487922715025780596, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 6487922715025780596, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
       propertyPath: timeline
@@ -8051,6 +8313,11 @@ PrefabInstance:
       objectReference: {fileID: 8455434200384702600}
     - target: {fileID: 6629368088483672917, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 8579594802138283692}
+    - target: {fileID: 6629368088483672917, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
       propertyPath: animator
       value: 
       objectReference: {fileID: 8579594802138283692}
@@ -8064,11 +8331,11 @@ PrefabInstance:
       propertyPath: <Machine>k__BackingField
       value: 
       objectReference: {fileID: 8455434200384702600}
-    - target: {fileID: 6630248294840171137, guid: 1f67d09c767892146a20aa418605b718,
+    - target: {fileID: 6668603971834441146, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
-      propertyPath: <Children>k__BackingField.Array.size
-      value: 8
-      objectReference: {fileID: 0}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 6668603971834441146, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
       propertyPath: timeline
@@ -8186,6 +8453,11 @@ PrefabInstance:
       objectReference: {fileID: 8455434200384702600}
     - target: {fileID: 7450670032593670054, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 7450670032593670054, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
       propertyPath: timeline
       value: 
       objectReference: {fileID: 6328031082010280587}
@@ -8196,6 +8468,11 @@ PrefabInstance:
       objectReference: {fileID: 8455434200384702600}
     - target: {fileID: 7517272294834472895, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 8579594802138283692}
+    - target: {fileID: 7517272294834472895, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
       propertyPath: animator
       value: 
       objectReference: {fileID: 8579594802138283692}
@@ -8206,12 +8483,22 @@ PrefabInstance:
       objectReference: {fileID: 8579594802138283692}
     - target: {fileID: 7537014138113265854, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 8579594802138283692}
+    - target: {fileID: 7537014138113265854, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
       propertyPath: animator
       value: 
       objectReference: {fileID: 8579594802138283692}
     - target: {fileID: 7537014138113265854, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
       propertyPath: <Animator>k__BackingField
+      value: 
+      objectReference: {fileID: 8579594802138283692}
+    - target: {fileID: 7551743845478932907, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
+      propertyPath: CoreComp
       value: 
       objectReference: {fileID: 8579594802138283692}
     - target: {fileID: 7551743845478932907, guid: 1f67d09c767892146a20aa418605b718,
@@ -8231,6 +8518,11 @@ PrefabInstance:
       objectReference: {fileID: 2472513421387103827}
     - target: {fileID: 7819357202922401416, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 7819357202922401416, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
       propertyPath: signals.serializedValues.Array.data[0]._PersistentCalls.Array.data[0]._Target
       value: 
       objectReference: {fileID: 3941225653291784218}
@@ -8241,6 +8533,11 @@ PrefabInstance:
       objectReference: {fileID: 8886155857950096101}
     - target: {fileID: 7891193808234488270, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 7891193808234488270, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
       propertyPath: timeline
       value: 
       objectReference: {fileID: 6328031082010280587}
@@ -8249,6 +8546,11 @@ PrefabInstance:
       propertyPath: <Machine>k__BackingField
       value: 
       objectReference: {fileID: 8455434200384702600}
+    - target: {fileID: 7923637457173364873, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 8579594802138283692}
     - target: {fileID: 7923637457173364873, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
       propertyPath: animator
@@ -8271,6 +8573,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8365462211113000279, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 8579594802138283692}
+    - target: {fileID: 8365462211113000279, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
       propertyPath: animator
       value: 
       objectReference: {fileID: 8579594802138283692}
@@ -8286,7 +8593,17 @@ PrefabInstance:
       objectReference: {fileID: 8455434200384702600}
     - target: {fileID: 8461275017609143956, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 8461275017609143956, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
       propertyPath: timeline
+      value: 
+      objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 8474807130424261229, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
+      propertyPath: CoreComp
       value: 
       objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 8474807130424261229, guid: 1f67d09c767892146a20aa418605b718,
@@ -8294,6 +8611,11 @@ PrefabInstance:
       propertyPath: timeline
       value: 
       objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 8545253019029025249, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 8579594802138283692}
     - target: {fileID: 8545253019029025249, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
       propertyPath: <Animator>k__BackingField
@@ -8304,6 +8626,11 @@ PrefabInstance:
       propertyPath: Machine
       value: 
       objectReference: {fileID: 8455434200384702600}
+    - target: {fileID: 8807213336218432778, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 8807213336218432778, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
       propertyPath: timeline
@@ -8339,6 +8666,11 @@ PrefabInstance:
       propertyPath: <Machine>k__BackingField
       value: 
       objectReference: {fileID: 8455434200384702600}
+    - target: {fileID: 9145449298949500729, guid: 1f67d09c767892146a20aa418605b718,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 9145449298949500729, guid: 1f67d09c767892146a20aa418605b718,
         type: 3}
       propertyPath: timeline
@@ -8455,18 +8787,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89a8416e01b52494193d14c59b41a835, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &3128425143757579932 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1247436238169980682, guid: 1f67d09c767892146a20aa418605b718,
-    type: 3}
-  m_PrefabInstance: {fileID: 4189947106120702358}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 24d0add41dc610045864e8ea0d860708, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &3383260694777530046 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1501509694756331304, guid: 1f67d09c767892146a20aa418605b718,
@@ -8539,18 +8859,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 24d0add41dc610045864e8ea0d860708, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &7360835638495961879 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6630248294840171137, guid: 1f67d09c767892146a20aa418605b718,
-    type: 3}
-  m_PrefabInstance: {fileID: 4189947106120702358}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 24d0add41dc610045864e8ea0d860708, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!4 &7438820039688859122 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6709890484152972388, guid: 1f67d09c767892146a20aa418605b718,
@@ -8581,18 +8889,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89a8416e01b52494193d14c59b41a835, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &8825319550039005944 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4637717981930095470, guid: 1f67d09c767892146a20aa418605b718,
-    type: 3}
-  m_PrefabInstance: {fileID: 4189947106120702358}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 24d0add41dc610045864e8ea0d860708, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &4598247020198984836
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8601,6 +8897,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5843890195377022443}
     m_Modifications:
+    - target: {fileID: 17727113709765219, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 17727113709765219, guid: b256207bb61b85244915454556421f67,
         type: 3}
       propertyPath: timeline
@@ -8616,6 +8917,11 @@ PrefabInstance:
       propertyPath: manager
       value: 
       objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 223656411972599455, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 2472513421387103827}
     - target: {fileID: 241940616592252483, guid: b256207bb61b85244915454556421f67,
         type: 3}
       propertyPath: m_Name
@@ -8623,9 +8929,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 283306688151210387, guid: b256207bb61b85244915454556421f67,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 8579594802138283692}
+    - target: {fileID: 283306688151210387, guid: b256207bb61b85244915454556421f67,
+        type: 3}
       propertyPath: <Animator>k__BackingField
       value: 
       objectReference: {fileID: 8579594802138283692}
+    - target: {fileID: 302163796041793757, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 302163796041793757, guid: b256207bb61b85244915454556421f67,
         type: 3}
       propertyPath: timeline
@@ -8673,6 +8989,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 469360861759613373, guid: b256207bb61b85244915454556421f67,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 469360861759613373, guid: b256207bb61b85244915454556421f67,
+        type: 3}
       propertyPath: timeline
       value: 
       objectReference: {fileID: 6328031082010280587}
@@ -8696,6 +9017,11 @@ PrefabInstance:
       propertyPath: <Machine>k__BackingField
       value: 
       objectReference: {fileID: 8455434200384702600}
+    - target: {fileID: 709086281161921536, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 709086281161921536, guid: b256207bb61b85244915454556421f67,
         type: 3}
       propertyPath: timeline
@@ -8723,9 +9049,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 787305650265392334, guid: b256207bb61b85244915454556421f67,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 8579594802138283692}
+    - target: {fileID: 787305650265392334, guid: b256207bb61b85244915454556421f67,
+        type: 3}
       propertyPath: <Animator>k__BackingField
       value: 
       objectReference: {fileID: 8579594802138283692}
+    - target: {fileID: 940361791332506714, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 940361791332506714, guid: b256207bb61b85244915454556421f67,
         type: 3}
       propertyPath: timeline
@@ -8736,9 +9072,24 @@ PrefabInstance:
       propertyPath: manager
       value: 
       objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 1100173686488683645, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 1174723943357298415, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 1174723943357298415, guid: b256207bb61b85244915454556421f67,
         type: 3}
       propertyPath: timeline
+      value: 
+      objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 1223474602669905679, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
       value: 
       objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 1223474602669905679, guid: b256207bb61b85244915454556421f67,
@@ -8756,6 +9107,11 @@ PrefabInstance:
       propertyPath: transitions.Array.data[0].TargetState
       value: 
       objectReference: {fileID: 642618987883442610}
+    - target: {fileID: 1311210875261556957, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 8579594802138283692}
     - target: {fileID: 1311210875261556957, guid: b256207bb61b85244915454556421f67,
         type: 3}
       propertyPath: <Animator>k__BackingField
@@ -8786,6 +9142,16 @@ PrefabInstance:
       propertyPath: manager
       value: 
       objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 1870055996183248420, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 1918707155628752933, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 1918707155628752933, guid: b256207bb61b85244915454556421f67,
         type: 3}
       propertyPath: timeline
@@ -8806,6 +9172,11 @@ PrefabInstance:
       propertyPath: managedReferences[1950655830041821285].pressEvent._PersistentCalls.Array.data[0]._Target
       value: 
       objectReference: {fileID: 8458143614875999396}
+    - target: {fileID: 2306516568374218278, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 2306516568374218278, guid: b256207bb61b85244915454556421f67,
         type: 3}
       propertyPath: timeline
@@ -8860,7 +9231,17 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2413268087854823669, guid: b256207bb61b85244915454556421f67,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 2413268087854823669, guid: b256207bb61b85244915454556421f67,
+        type: 3}
       propertyPath: timeline
+      value: 
+      objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 2435852705842817850, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
       value: 
       objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 2435852705842817850, guid: b256207bb61b85244915454556421f67,
@@ -8873,6 +9254,11 @@ PrefabInstance:
       propertyPath: <Machine>k__BackingField
       value: 
       objectReference: {fileID: 8455434200384702600}
+    - target: {fileID: 2527122241172037617, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 8579594802138283692}
     - target: {fileID: 2527122241172037617, guid: b256207bb61b85244915454556421f67,
         type: 3}
       propertyPath: <Animator>k__BackingField
@@ -8930,6 +9316,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2657648591076295877, guid: b256207bb61b85244915454556421f67,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 8579594802138283692}
+    - target: {fileID: 2657648591076295877, guid: b256207bb61b85244915454556421f67,
+        type: 3}
       propertyPath: <Animator>k__BackingField
       value: 
       objectReference: {fileID: 8579594802138283692}
@@ -8938,6 +9329,11 @@ PrefabInstance:
       propertyPath: <Machine>k__BackingField
       value: 
       objectReference: {fileID: 8455434200384702600}
+    - target: {fileID: 2769253957103356491, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 2769253957103356491, guid: b256207bb61b85244915454556421f67,
         type: 3}
       propertyPath: timeline
@@ -8978,6 +9374,11 @@ PrefabInstance:
       propertyPath: manager
       value: 
       objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 3063751053794761734, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 2472513421387103827}
     - target: {fileID: 3067973515114716302, guid: b256207bb61b85244915454556421f67,
         type: 3}
       propertyPath: <Machine>k__BackingField
@@ -8988,6 +9389,11 @@ PrefabInstance:
       propertyPath: fallState
       value: 
       objectReference: {fileID: 2508139743919836238}
+    - target: {fileID: 3141828245042805696, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 3141828245042805696, guid: b256207bb61b85244915454556421f67,
         type: 3}
       propertyPath: timeline
@@ -9008,6 +9414,11 @@ PrefabInstance:
       propertyPath: manager
       value: 
       objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 3229708829932722992, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 2472513421387103827}
     - target: {fileID: 3308161914284528769, guid: b256207bb61b85244915454556421f67,
         type: 3}
       propertyPath: managedReferences[1950655830041821285].pressEvent._PersistentCalls.Array.data[0]._Target
@@ -9025,9 +9436,19 @@ PrefabInstance:
       objectReference: {fileID: 2472513421387103827}
     - target: {fileID: 3407405258188047746, guid: b256207bb61b85244915454556421f67,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 3407405258188047746, guid: b256207bb61b85244915454556421f67,
+        type: 3}
       propertyPath: signals.serializedValues.Array.data[0]._PersistentCalls.Array.data[0]._Target
       value: 
       objectReference: {fileID: 7005863623543689619}
+    - target: {fileID: 3477746407171559116, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 8579594802138283692}
     - target: {fileID: 3477746407171559116, guid: b256207bb61b85244915454556421f67,
         type: 3}
       propertyPath: <Animator>k__BackingField
@@ -9038,6 +9459,11 @@ PrefabInstance:
       propertyPath: <Machine>k__BackingField
       value: 
       objectReference: {fileID: 8455434200384702600}
+    - target: {fileID: 3836427855414743317, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 8579594802138283692}
     - target: {fileID: 3836427855414743317, guid: b256207bb61b85244915454556421f67,
         type: 3}
       propertyPath: <Animator>k__BackingField
@@ -9060,7 +9486,17 @@ PrefabInstance:
       objectReference: {fileID: 8455434200384702600}
     - target: {fileID: 4345520532428403932, guid: b256207bb61b85244915454556421f67,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 8579594802138283692}
+    - target: {fileID: 4345520532428403932, guid: b256207bb61b85244915454556421f67,
+        type: 3}
       propertyPath: <Animator>k__BackingField
+      value: 
+      objectReference: {fileID: 8579594802138283692}
+    - target: {fileID: 4457579296521458869, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
       value: 
       objectReference: {fileID: 8579594802138283692}
     - target: {fileID: 4457579296521458869, guid: b256207bb61b85244915454556421f67,
@@ -9210,9 +9646,19 @@ PrefabInstance:
       objectReference: {fileID: 7790045379744389049}
     - target: {fileID: 4588586686637366775, guid: b256207bb61b85244915454556421f67,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 4588586686637366775, guid: b256207bb61b85244915454556421f67,
+        type: 3}
       propertyPath: timeline
       value: 
       objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 4727999131251386773, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 8579594802138283692}
     - target: {fileID: 4727999131251386773, guid: b256207bb61b85244915454556421f67,
         type: 3}
       propertyPath: <Animator>k__BackingField
@@ -9223,6 +9669,11 @@ PrefabInstance:
       propertyPath: <Machine>k__BackingField
       value: 
       objectReference: {fileID: 8455434200384702600}
+    - target: {fileID: 4866178050743629053, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 8579594802138283692}
     - target: {fileID: 4866178050743629053, guid: b256207bb61b85244915454556421f67,
         type: 3}
       propertyPath: <Animator>k__BackingField
@@ -9238,6 +9689,11 @@ PrefabInstance:
       propertyPath: <Machine>k__BackingField
       value: 
       objectReference: {fileID: 8455434200384702600}
+    - target: {fileID: 5078550056176733268, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 5078550056176733268, guid: b256207bb61b85244915454556421f67,
         type: 3}
       propertyPath: timeline
@@ -9273,6 +9729,11 @@ PrefabInstance:
       propertyPath: manager
       value: 
       objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 5143111720702651143, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 2472513421387103827}
     - target: {fileID: 5314189078780984797, guid: b256207bb61b85244915454556421f67,
         type: 3}
       propertyPath: <Machine>k__BackingField
@@ -9281,6 +9742,11 @@ PrefabInstance:
     - target: {fileID: 5318485844570487544, guid: b256207bb61b85244915454556421f67,
         type: 3}
       propertyPath: manager
+      value: 
+      objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 5318485844570487544, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
       value: 
       objectReference: {fileID: 2472513421387103827}
     - target: {fileID: 5318485844570487544, guid: b256207bb61b85244915454556421f67,
@@ -9311,7 +9777,17 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5417640324947252563, guid: b256207bb61b85244915454556421f67,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 8579594802138283692}
+    - target: {fileID: 5417640324947252563, guid: b256207bb61b85244915454556421f67,
+        type: 3}
       propertyPath: <Animator>k__BackingField
+      value: 
+      objectReference: {fileID: 8579594802138283692}
+    - target: {fileID: 5442844280630895607, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
       value: 
       objectReference: {fileID: 8579594802138283692}
     - target: {fileID: 5442844280630895607, guid: b256207bb61b85244915454556421f67,
@@ -9319,6 +9795,11 @@ PrefabInstance:
       propertyPath: <Animator>k__BackingField
       value: 
       objectReference: {fileID: 8579594802138283692}
+    - target: {fileID: 5658124493507731118, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 5658124493507731118, guid: b256207bb61b85244915454556421f67,
         type: 3}
       propertyPath: timeline
@@ -9331,6 +9812,11 @@ PrefabInstance:
       objectReference: {fileID: 2714541672873312079}
     - target: {fileID: 5662051507849657722, guid: b256207bb61b85244915454556421f67,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 5662051507849657722, guid: b256207bb61b85244915454556421f67,
+        type: 3}
       propertyPath: timeline
       value: 
       objectReference: {fileID: 6328031082010280587}
@@ -9339,6 +9825,16 @@ PrefabInstance:
       propertyPath: manager
       value: 
       objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 5819727885750264021, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 5885974350772902605, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 8579594802138283692}
     - target: {fileID: 5885974350772902605, guid: b256207bb61b85244915454556421f67,
         type: 3}
       propertyPath: <Animator>k__BackingField
@@ -9349,6 +9845,16 @@ PrefabInstance:
       propertyPath: manager
       value: 
       objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 6070110384446314243, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 6178039062751613318, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 8579594802138283692}
     - target: {fileID: 6178039062751613318, guid: b256207bb61b85244915454556421f67,
         type: 3}
       propertyPath: <Animator>k__BackingField
@@ -9361,6 +9867,11 @@ PrefabInstance:
       objectReference: {fileID: 8455434200384702600}
     - target: {fileID: 6616376529757198541, guid: b256207bb61b85244915454556421f67,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 6616376529757198541, guid: b256207bb61b85244915454556421f67,
+        type: 3}
       propertyPath: timeline
       value: 
       objectReference: {fileID: 6328031082010280587}
@@ -9369,11 +9880,21 @@ PrefabInstance:
       propertyPath: manager
       value: 
       objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 7170395615230853213, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 2472513421387103827}
     - target: {fileID: 7202587913768018711, guid: b256207bb61b85244915454556421f67,
         type: 3}
       propertyPath: <Machine>k__BackingField
       value: 
       objectReference: {fileID: 8455434200384702600}
+    - target: {fileID: 7214634204249829908, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 7214634204249829908, guid: b256207bb61b85244915454556421f67,
         type: 3}
       propertyPath: timeline
@@ -9421,12 +9942,27 @@ PrefabInstance:
       objectReference: {fileID: 2508139743919836238}
     - target: {fileID: 7288982139482313706, guid: b256207bb61b85244915454556421f67,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 7288982139482313706, guid: b256207bb61b85244915454556421f67,
+        type: 3}
       propertyPath: timeline
       value: 
       objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 7534219343965380044, guid: b256207bb61b85244915454556421f67,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 7534219343965380044, guid: b256207bb61b85244915454556421f67,
+        type: 3}
       propertyPath: timeline
+      value: 
+      objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 7573399206299408909, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
       value: 
       objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 7573399206299408909, guid: b256207bb61b85244915454556421f67,
@@ -9451,7 +9987,17 @@ PrefabInstance:
       objectReference: {fileID: 3941225653291784218}
     - target: {fileID: 7590866125288820057, guid: b256207bb61b85244915454556421f67,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 7590866125288820057, guid: b256207bb61b85244915454556421f67,
+        type: 3}
       propertyPath: timeline
+      value: 
+      objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 7649529961253108717, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
       value: 
       objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 7649529961253108717, guid: b256207bb61b85244915454556421f67,
@@ -9464,9 +10010,24 @@ PrefabInstance:
       propertyPath: manager
       value: 
       objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 7653331988395261527, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 7839809009008761680, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 7839809009008761680, guid: b256207bb61b85244915454556421f67,
         type: 3}
       propertyPath: timeline
+      value: 
+      objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 8025415230337150691, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
       value: 
       objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 8025415230337150691, guid: b256207bb61b85244915454556421f67,
@@ -9491,12 +10052,27 @@ PrefabInstance:
       objectReference: {fileID: 5385893795722624260}
     - target: {fileID: 8330623957466607659, guid: b256207bb61b85244915454556421f67,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 8579594802138283692}
+    - target: {fileID: 8330623957466607659, guid: b256207bb61b85244915454556421f67,
+        type: 3}
       propertyPath: <Animator>k__BackingField
       value: 
       objectReference: {fileID: 8579594802138283692}
     - target: {fileID: 8374000418286937237, guid: b256207bb61b85244915454556421f67,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 8374000418286937237, guid: b256207bb61b85244915454556421f67,
+        type: 3}
       propertyPath: timeline
+      value: 
+      objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 8556068022321638230, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
       value: 
       objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 8556068022321638230, guid: b256207bb61b85244915454556421f67,
@@ -9519,11 +10095,21 @@ PrefabInstance:
       propertyPath: manager
       value: 
       objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 9131310112129352677, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 2472513421387103827}
     - target: {fileID: 9159670594954994497, guid: b256207bb61b85244915454556421f67,
         type: 3}
       propertyPath: <Machine>k__BackingField
       value: 
       objectReference: {fileID: 8455434200384702600}
+    - target: {fileID: 9177812091503540399, guid: b256207bb61b85244915454556421f67,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 9177812091503540399, guid: b256207bb61b85244915454556421f67,
         type: 3}
       propertyPath: timeline
@@ -9695,6 +10281,11 @@ PrefabInstance:
       objectReference: {fileID: 1354484693986926159}
     - target: {fileID: 453165492400596087, guid: 52574c5ef564f134faec4887426bdc5c,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 8579594802138283692}
+    - target: {fileID: 453165492400596087, guid: 52574c5ef564f134faec4887426bdc5c,
+        type: 3}
       propertyPath: animator
       value: 
       objectReference: {fileID: 8579594802138283692}
@@ -9706,6 +10297,11 @@ PrefabInstance:
     - target: {fileID: 473312156850437970, guid: 52574c5ef564f134faec4887426bdc5c,
         type: 3}
       propertyPath: manager
+      value: 
+      objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 473312156850437970, guid: 52574c5ef564f134faec4887426bdc5c,
+        type: 3}
+      propertyPath: CoreComp
       value: 
       objectReference: {fileID: 2472513421387103827}
     - target: {fileID: 473312156850437970, guid: 52574c5ef564f134faec4887426bdc5c,
@@ -9723,6 +10319,11 @@ PrefabInstance:
       propertyPath: Machine
       value: 
       objectReference: {fileID: 8455434200384702600}
+    - target: {fileID: 2155963791571696259, guid: 52574c5ef564f134faec4887426bdc5c,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 2155963791571696259, guid: 52574c5ef564f134faec4887426bdc5c,
         type: 3}
       propertyPath: timeline
@@ -9755,9 +10356,19 @@ PrefabInstance:
       objectReference: {fileID: 6567049614807394039}
     - target: {fileID: 2977361335044287924, guid: 52574c5ef564f134faec4887426bdc5c,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 2977361335044287924, guid: 52574c5ef564f134faec4887426bdc5c,
+        type: 3}
       propertyPath: timeline
       value: 
       objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 3014609648909492689, guid: 52574c5ef564f134faec4887426bdc5c,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 8579594802138283692}
     - target: {fileID: 3014609648909492689, guid: 52574c5ef564f134faec4887426bdc5c,
         type: 3}
       propertyPath: animator
@@ -9785,12 +10396,22 @@ PrefabInstance:
       objectReference: {fileID: 8455434200384702600}
     - target: {fileID: 4449870158112268364, guid: 52574c5ef564f134faec4887426bdc5c,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
+    - target: {fileID: 4449870158112268364, guid: 52574c5ef564f134faec4887426bdc5c,
+        type: 3}
       propertyPath: timeline
       value: 
       objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 5570056411073408287, guid: 52574c5ef564f134faec4887426bdc5c,
         type: 3}
       propertyPath: manager
+      value: 
+      objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 5570056411073408287, guid: 52574c5ef564f134faec4887426bdc5c,
+        type: 3}
+      propertyPath: CoreComp
       value: 
       objectReference: {fileID: 2472513421387103827}
     - target: {fileID: 5570056411073408287, guid: 52574c5ef564f134faec4887426bdc5c,
@@ -9808,6 +10429,11 @@ PrefabInstance:
       propertyPath: Machine
       value: 
       objectReference: {fileID: 8455434200384702600}
+    - target: {fileID: 6390480323142845225, guid: 52574c5ef564f134faec4887426bdc5c,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 8579594802138283692}
     - target: {fileID: 6390480323142845225, guid: 52574c5ef564f134faec4887426bdc5c,
         type: 3}
       propertyPath: animator
@@ -9833,6 +10459,16 @@ PrefabInstance:
       propertyPath: manager
       value: 
       objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 6758045286273081980, guid: 52574c5ef564f134faec4887426bdc5c,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 7905189856447170246, guid: 52574c5ef564f134faec4887426bdc5c,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 7905189856447170246, guid: 52574c5ef564f134faec4887426bdc5c,
         type: 3}
       propertyPath: timeline
@@ -9863,6 +10499,16 @@ PrefabInstance:
       propertyPath: manager
       value: 
       objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 8313939065051208469, guid: 52574c5ef564f134faec4887426bdc5c,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 8379591985288678376, guid: 52574c5ef564f134faec4887426bdc5c,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 8579594802138283692}
     - target: {fileID: 8379591985288678376, guid: 52574c5ef564f134faec4887426bdc5c,
         type: 3}
       propertyPath: animator
@@ -9995,6 +10641,11 @@ PrefabInstance:
       objectReference: {fileID: 2472513421387103827}
     - target: {fileID: 249638977249460694, guid: aada0ff0faa779d42804f021194f2ede,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 249638977249460694, guid: aada0ff0faa779d42804f021194f2ede,
+        type: 3}
       propertyPath: 'signals.serializedKeys.Array.data[0]'
       value: Land
       objectReference: {fileID: 0}
@@ -10090,6 +10741,11 @@ PrefabInstance:
       objectReference: {fileID: 8455434200384702600}
     - target: {fileID: 3023010904253972626, guid: aada0ff0faa779d42804f021194f2ede,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 8579594802138283692}
+    - target: {fileID: 3023010904253972626, guid: aada0ff0faa779d42804f021194f2ede,
+        type: 3}
       propertyPath: animator
       value: 
       objectReference: {fileID: 8579594802138283692}
@@ -10108,6 +10764,11 @@ PrefabInstance:
       propertyPath: <Machine>k__BackingField
       value: 
       objectReference: {fileID: 8455434200384702600}
+    - target: {fileID: 3722832541603512221, guid: aada0ff0faa779d42804f021194f2ede,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 8579594802138283692}
     - target: {fileID: 3722832541603512221, guid: aada0ff0faa779d42804f021194f2ede,
         type: 3}
       propertyPath: animator
@@ -10131,6 +10792,11 @@ PrefabInstance:
     - target: {fileID: 4649485773612048994, guid: aada0ff0faa779d42804f021194f2ede,
         type: 3}
       propertyPath: manager
+      value: 
+      objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 4649485773612048994, guid: aada0ff0faa779d42804f021194f2ede,
+        type: 3}
+      propertyPath: CoreComp
       value: 
       objectReference: {fileID: 2472513421387103827}
     - target: {fileID: 4649485773612048994, guid: aada0ff0faa779d42804f021194f2ede,
@@ -10452,8 +11118,8 @@ PrefabInstance:
     - target: {fileID: 5468325439734856268, guid: aada0ff0faa779d42804f021194f2ede,
         type: 3}
       propertyPath: managedReferences[343584772953473387].pressEvent._PersistentCalls.Array.data[0]._PersistentArguments.Array.data[0]._String
-      value: SLS.StateMachineH.State, SLS.StateMachineH, Version=0.0.0.0, Culture=neutral,
-        PublicKeyToken=null
+      value: SLS.StateMachineUltimate.State, SLS.StateMachineUltimate, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
       objectReference: {fileID: 0}
     - target: {fileID: 5468325439734856268, guid: aada0ff0faa779d42804f021194f2ede,
         type: 3}
@@ -10463,12 +11129,17 @@ PrefabInstance:
     - target: {fileID: 5468325439734856268, guid: aada0ff0faa779d42804f021194f2ede,
         type: 3}
       propertyPath: managedReferences[3995430819782459490].pressEvent._PersistentCalls.Array.data[0]._PersistentArguments.Array.data[0]._String
-      value: SLS.StateMachineH.State, SLS.StateMachineH, Version=0.0.0.0, Culture=neutral,
-        PublicKeyToken=null
+      value: SLS.StateMachineUltimate.State, SLS.StateMachineUltimate, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
       objectReference: {fileID: 0}
     - target: {fileID: 6080566082621996169, guid: aada0ff0faa779d42804f021194f2ede,
         type: 3}
       propertyPath: manager
+      value: 
+      objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 6080566082621996169, guid: aada0ff0faa779d42804f021194f2ede,
+        type: 3}
+      propertyPath: CoreComp
       value: 
       objectReference: {fileID: 2472513421387103827}
     - target: {fileID: 6080566082621996169, guid: aada0ff0faa779d42804f021194f2ede,
@@ -10503,12 +11174,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6823184557863623240, guid: aada0ff0faa779d42804f021194f2ede,
         type: 3}
+      propertyPath: 'managedReferences[1950655830041821321]'
+      value: RageRooster.Player PlayerButtonAction/BasicPush
+      objectReference: {fileID: 0}
+    - target: {fileID: 6823184557863623240, guid: aada0ff0faa779d42804f021194f2ede,
+        type: 3}
       propertyPath: managedReferences[343584772953473388].persistAcrossStateChange
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6823184557863623240, guid: aada0ff0faa779d42804f021194f2ede,
         type: 3}
       propertyPath: managedReferences[343584772953473388].pressEvent._PersistentCalls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6823184557863623240, guid: aada0ff0faa779d42804f021194f2ede,
+        type: 3}
+      propertyPath: managedReferences[1950655830041821321].pressEvent._PersistentCalls.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6823184557863623240, guid: aada0ff0faa779d42804f021194f2ede,
@@ -10574,8 +11255,8 @@ PrefabInstance:
     - target: {fileID: 6823184557863623240, guid: aada0ff0faa779d42804f021194f2ede,
         type: 3}
       propertyPath: managedReferences[343584772953473388].pressEvent._PersistentCalls.Array.data[0]._PersistentArguments.Array.data[0]._String
-      value: SLS.StateMachineH.State, SLS.StateMachineH, Version=0.0.0.0, Culture=neutral,
-        PublicKeyToken=null
+      value: SLS.StateMachineUltimate.State, SLS.StateMachineUltimate, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
       objectReference: {fileID: 0}
     - target: {fileID: 6823184557863623240, guid: aada0ff0faa779d42804f021194f2ede,
         type: 3}
@@ -10585,12 +11266,17 @@ PrefabInstance:
     - target: {fileID: 6823184557863623240, guid: aada0ff0faa779d42804f021194f2ede,
         type: 3}
       propertyPath: managedReferences[1950655830041821321].pressEvent._PersistentCalls.Array.data[0]._PersistentArguments.Array.data[0]._String
-      value: SLS.StateMachineH.State, SLS.StateMachineH, Version=0.0.0.0, Culture=neutral,
-        PublicKeyToken=null
+      value: SLS.StateMachineUltimate.State, SLS.StateMachineUltimate, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
       objectReference: {fileID: 0}
     - target: {fileID: 7018513612467870576, guid: aada0ff0faa779d42804f021194f2ede,
         type: 3}
       propertyPath: manager
+      value: 
+      objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 7018513612467870576, guid: aada0ff0faa779d42804f021194f2ede,
+        type: 3}
+      propertyPath: CoreComp
       value: 
       objectReference: {fileID: 2472513421387103827}
     - target: {fileID: 7018513612467870576, guid: aada0ff0faa779d42804f021194f2ede,
@@ -10721,6 +11407,11 @@ PrefabInstance:
       propertyPath: manager
       value: 
       objectReference: {fileID: 2472513421387103827}
+    - target: {fileID: 1506543949800600667, guid: 84e92b31585fc29499f87ba6dc8dc8eb,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 2472513421387103827}
     - target: {fileID: 1605682238163008963, guid: 84e92b31585fc29499f87ba6dc8dc8eb,
         type: 3}
       propertyPath: <Machine>k__BackingField
@@ -10741,6 +11432,11 @@ PrefabInstance:
       propertyPath: <Machine>k__BackingField
       value: 
       objectReference: {fileID: 8455434200384702600}
+    - target: {fileID: 4027868490541192656, guid: 84e92b31585fc29499f87ba6dc8dc8eb,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 4027868490541192656, guid: 84e92b31585fc29499f87ba6dc8dc8eb,
         type: 3}
       propertyPath: timeline
@@ -10808,6 +11504,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7309225191306481688, guid: 84e92b31585fc29499f87ba6dc8dc8eb,
         type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 8579594802138283692}
+    - target: {fileID: 7309225191306481688, guid: 84e92b31585fc29499f87ba6dc8dc8eb,
+        type: 3}
       propertyPath: animator
       value: 
       objectReference: {fileID: 8579594802138283692}
@@ -10816,6 +11517,11 @@ PrefabInstance:
       propertyPath: <Animator>k__BackingField
       value: 
       objectReference: {fileID: 8579594802138283692}
+    - target: {fileID: 7606641023914959996, guid: 84e92b31585fc29499f87ba6dc8dc8eb,
+        type: 3}
+      propertyPath: CoreComp
+      value: 
+      objectReference: {fileID: 6328031082010280587}
     - target: {fileID: 7606641023914959996, guid: 84e92b31585fc29499f87ba6dc8dc8eb,
         type: 3}
       propertyPath: timeline

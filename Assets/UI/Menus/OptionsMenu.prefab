@@ -1555,8 +1555,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 6837463468292051762}
-        m_TargetAssemblyTypeName: Menu, Assembly-CSharp
-        m_MethodName: Close
+        m_TargetAssemblyTypeName: SettingsMenu, RageRooster.UI
+        m_MethodName: TryClose
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2649,6 +2649,7 @@ GameObject:
   - component: {fileID: 7462309041167047036}
   - component: {fileID: 6317555193005126661}
   - component: {fileID: 6837463468292051762}
+  - component: {fileID: 3052118186609208141}
   m_Layer: 5
   m_Name: OptionsMenu
   m_TagString: Untagged
@@ -2731,65 +2732,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef74c346e9196a34fa567f9d55c59f1d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  ID: 
   isActive: 0
+  fadeInTime: 0
+  fadeOutTime: 0
   parent: {fileID: 0}
   defaultSelection: {fileID: 2488329803516865665}
-  allButtons:
-  - {fileID: 3954000573243668199}
-  - {fileID: 2488329803516865665}
-  - {fileID: 6030969974259951138}
-  - {fileID: 3892404017166194445}
-  - {fileID: 1812649244776977046}
-  - {fileID: 3060275468301437414}
-  - {fileID: 3955007559571179459}
-  - {fileID: 1234122759963363866}
-  - {fileID: 756312268797488502}
-  - {fileID: 6185534698024737493}
-  - {fileID: 3588846402268749471}
-  - {fileID: 3026266078802299917}
-  - {fileID: 1765623913337752863}
-  - {fileID: 1189842580546472208}
-  - {fileID: 8477766030369470706}
-  - {fileID: 1732351189643486723}
-  - {fileID: 6260700336174499400}
-  - {fileID: 6477638704831808304}
-  dictionaryName: 
-  closeOverride: 1
-  closeEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 320099009057922904}
-        m_TargetAssemblyTypeName: Menu, Assembly-CSharp
-        m_MethodName: Open
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  openSound:
-    Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
-  closeSound:
-    Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+  canvasGroup: {fileID: 0}
+  closeOverride:
+    _PersistentCalls:
+    - _Target: {fileID: 6837463468292051762}
+      _MemberName: TryClose
+      _PersistentArguments: []
+  onOpen:
+    _PersistentCalls: []
+  onClose:
+    _PersistentCalls: []
   remap: {fileID: 5438929637913221121}
   volumeMasterSlider: {fileID: 3955007559571179459}
   volumeMusicSlider: {fileID: 1234122759963363866}
   volumeSFXSlider: {fileID: 756312268797488502}
   volumeAmbSlider: {fileID: 6185534698024737493}
   brightnessSlider: {fileID: 1812649244776977046}
+  confirmMenu: {fileID: 320099009057922904}
+--- !u!225 &3052118186609208141
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2742063953578390889}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &2775189396792045784
 GameObject:
   m_ObjectHideFlags: 0

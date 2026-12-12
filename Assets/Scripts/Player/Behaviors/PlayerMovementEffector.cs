@@ -1,6 +1,6 @@
 ﻿using EditorAttributes;
 using SLS.Physics3D;
-using SLS.StateMachineH;
+using SLS.StateMachineUltimate;
 using UnityEngine;
 
 namespace RageRooster.Player
@@ -53,7 +53,7 @@ namespace RageRooster.Player
         }
 
         //Probably not actually helpfull.
-        protected virtual bool HorizontalCast(float vX, float vZ, out SweepPayload hit)
+        protected virtual bool HorizontalCast(float vX, float vZ, out PhysicsSweep hit)
         {
             Vector3 velocity = new(vX, 0, vZ);
             return Player.MovementBody.Sweep(velocity, out hit);

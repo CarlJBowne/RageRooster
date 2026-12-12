@@ -13,7 +13,7 @@ namespace SLS.Physics3D
         [Tooltip("The distance of the buffer that will be used in sweep checking.")]
         [SerializeField] float checkBuffer = 0.1f;
         [Tooltip("The distance the player will snap downwards when walking.")]
-        [SerializeField] float downSnap = 0.08f;
+        [SerializeField] Vector2 downSnap = new(.005f, .08f);
         [Tooltip("A Layermask for solid ground.")]
         [SerializeField] LayerMask validGroundMask;
         [field: SerializeField] public PhysicsResolver.GroundType altGroundResolver { get; private set; }
@@ -22,12 +22,13 @@ namespace SLS.Physics3D
 
         public override bool TryEnter(ref PhysicsResolver result)
         {
-            if(!Body.Anchor.SweepStandable(out SweepPayload hit))
+            if (result == this) return false;
+
+            if (!Body.Anchor.SweepStandable(out PhysicsSweep hit))
             {
                 if (altGroundResolver && altGroundResolver.TryEnter(ref result)) return true;
-                else if (result && result.TryEnter(ref result)) return false;
+                else if (result && result != this && result.TryEnter(ref result)) return false;
                 else if (Body.airResolver && Body.airResolver.TryEnter(ref result)) return true;
-
             }
             return base.TryEnter(ref result);
         }
@@ -44,7 +45,15 @@ namespace SLS.Physics3D
             Vector3 nextNormal = Vector3.zero;
 
             // Sweep for any obstacle in the trajectory (ignore flat-floor hits when moving purely horizontally).
-            var hit = Body.Sweep(stepVelocity, false, checkBuffer);
+            PhysicsSweep hit = Body.Sweep(stepVelocity, false, checkBuffer);
+
+            if (hit)
+            {
+                //If Collision Override manually disables the hit flag, recalculate the Collision.
+                //This should make it fairly easy to implement Metroid Speed Booster/Screw Attack style functionality.
+                Body.CollisionOverride(ref hit);
+                if (!hit) hit = Body.Sweep(stepVelocity, false, checkBuffer);
+            }
 
             if (!hit)
             {
@@ -74,28 +83,34 @@ namespace SLS.Physics3D
 
                 Print(() => $"Didn't hit anything.");
 
+                Body.Position += stepVelocity;
+
                 // Make sure we aren't moving off into the void at the destination
                 //if (!Body.Sweep(Vector3.down * 5000, out RaycastHit _, checkBuffer, Position + stepVelocity, QueryTriggerInteraction.Collide)) return;
 
                 // Snap down to a slightly lower ground if detected (small ledge correction).
-                if (Body.Sweep(-Body.Direction.Up, out SweepPayload downHit)
-                    && downHit.distance < downSnap)
+                if (Body.Sweep(-Body.Direction.Up, out PhysicsSweep downHit))
                 {
-                    Ray cornerCheckRay = new(downHit.barycentricCoordinate + new Vector3(0, .1f, 0), Vector3.down);
-                    if (downHit.anchorPoint.collider.Raycast(cornerCheckRay, out RaycastHit baryHit, .11f)
-                        && baryHit.normal != downHit.normal)
+                    if (downHit.distance <= downSnap.x) { }
+                    else if (downHit.distance < downSnap.y)
                     {
+                        //Ray cornerCheckRay = new(downHit.barycentricCoordinate + new Vector3(0, .1f, 0), Vector3.down);
+                        //if (downHit.anchorPoint.collider.Raycast(cornerCheckRay, out RaycastHit baryHit, .11f)
+                        //    && baryHit.normal != downHit.normal)
+                        //{
                         Print(() => $"Snapping down at near platform or slope {downHit.distance}");
                         Body.Position += stepVelocity;
                         Body.Position += -Body.Direction.Up * downHit.distance;
                         Anchor.Anchor(downHit.anchorPoint);
+                        //}
+                        //else 
+                        //{
+                        //    Body.WalkOff();
+                        //}
                     }
+                    else Body.WalkOff();
                 }
-                else
-                {
-                    Body.Position += stepVelocity;
-                    Body.WalkOff();
-                }
+                else Body.WalkOff();
                 return;
             }
 
@@ -107,8 +122,6 @@ namespace SLS.Physics3D
             Vector3 move = stepVelocity.normalized * stopDistance;
             Body.Position += move;
             Vector3 leftover = stepVelocity - move;
-
-            onCollision?.Collide(hit);
 
             if (ContinueCheck(stopDistance) || Body.CancelResolverContinuance()) return;
             switch (hit.angle)

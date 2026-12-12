@@ -12,9 +12,7 @@ GameObject:
   - component: {fileID: 4764842962082385645}
   - component: {fileID: 3358792745782335091}
   - component: {fileID: 7005707307276405513}
-  - component: {fileID: 2277913859203251342}
-  - component: {fileID: 3242738901913148083}
-  - component: {fileID: -9065100993095350831}
+  - component: {fileID: 3160700415473961000}
   m_Layer: 13
   m_Name: pf_SilverBullion
   m_TagString: Untagged
@@ -62,6 +60,11 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -83,6 +86,7 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
@@ -108,7 +112,7 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.043056242
   m_Center: {x: -0.0002986431, y: 0, z: 0}
---- !u!114 &2277913859203251342
+--- !u!114 &3160700415473961000
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -117,58 +121,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 8461721917842349770}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 11a894e3ec5b40c4797aee97ae0dd07b, type: 3}
+  m_Script: {fileID: 11500000, guid: d33ee842ea864da40a24941f67bffda1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
-  type: 0
-  upgradeName: 
-  activateUpgrade: {fileID: 0}
-  hintString: 
-  addAmount: 1
---- !u!114 &3242738901913148083
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8461721917842349770}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6622ea923bdd08a4da89ee61574fa200, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  bobSpeed: 1
-  bobHeight: 0.5
-  turnSpeed: 1
-  turnAngle: 90
---- !u!114 &-9065100993095350831
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8461721917842349770}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  CollisionTag: Player
-  EventReference:
-    Guid:
-      Data1: 513255496
-      Data2: 1098913138
-      Data3: 511799723
-      Data4: 1968408372
-    Path: event:/SFX/Msc./bullionPickup
-  Event: 
-  PlayEvent: 3
-  StopEvent: 0
-  AllowFadeout: 1
-  TriggerOnce: 0
-  Preload: 1
-  NonRigidbodyVelocity: 0
-  Params: []
-  OverrideAttenuation: 0
-  OverrideMinDistance: 1
-  OverrideMaxDistance: 20
+  m_EditorClassIdentifier: RageRooster.Actors::Assets.Scripts.Actors.CurrencyPickup
+  rotateRate: 120
+  bobMult: 5

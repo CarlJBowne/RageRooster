@@ -9,7 +9,7 @@ using RageRooster.Core.World;
 using RageRooster.Player;
 using SLS.GeneralUtilities.Events;
 using SLS.MenuCore;
-using SLS.StateMachineH.Signals;
+using SLS.StateMachineUltimate.Signals;
 using UnityEngine;
 using UnityEngine.AI;
 using static RageRooster.Core.IPlayer;
@@ -119,8 +119,8 @@ namespace RageRooster.Player
         }
         public event Action OnMovingUpdate
         {
-            add => Player.onMovingUpdate += value;
-            remove => Player.onMovingUpdate -= value;
+            add => PlayerMovementBody.MovingUpdateAction += value;
+            remove => PlayerMovementBody.MovingUpdateAction -= value;
         }
 
 

@@ -16,8 +16,7 @@ public abstract partial class Polymorph
 {
 
 
-    public static List<Type> GetSubtypes(Type baseType, bool excludeSelf = true//, bool buildGenericPossibilities = false
-        ) => baseType.GetAllInheritors(true, false, excludeSelf);
+    public static List<Type> GetSubtypes(Type baseType) => baseType.GetAllInheritors(true, false, !baseType.IsAbstract);
 
 #if UNITY_EDITOR
     public virtual void OverrideBody(VisualElement container, SerializedProperty property)

@@ -15,6 +15,11 @@ namespace SLS.Physics3D
         [Tooltip("Whether this resolver should automatically apply gravity each frame. If false, gravity must be applied manually by calling ApplyGravity().")]
         [SerializeField] bool autoApplyGravity = false;
 
+        public override bool TryEnter(ref PhysicsResolver result)
+        {
+            return base.TryEnter(ref result);
+        }
+
         public override void Move(Vector3 stepVelocity)
         {
             if (stepVelocity == Vector3.zero) return;
@@ -26,7 +31,15 @@ namespace SLS.Physics3D
             bool land = false;
 
             // Sweep for any obstacle in the trajectory (ignore flat-floor hits when moving purely horizontally).
-            var hit = Body.Sweep(stepVelocity);
+            PhysicsSweep hit = Body.Sweep(stepVelocity);
+
+            if (hit)
+            {
+                //If Collision Override manually disables the hit flag, recalculate the Collision.
+                //This should make it fairly easy to implement Metroid Speed Booster/Screw Attack style functionality.
+                Body.CollisionOverride(ref hit);
+                if (!hit) hit = Body.Sweep(stepVelocity, false, checkBuffer);
+            }
 
             if (!hit)
             {
@@ -48,8 +61,6 @@ namespace SLS.Physics3D
             Vector3 snapToSurface = stopDistance != -1 ? stepVelocity.normalized * stopDistance : stepVelocity;
 
             Body.Position += snapToSurface;
-
-            onCollision?.Collide(hit);
 
             if (ContinueCheck(stopDistance) || Body.CancelResolverContinuance()) return;
             switch (hit.angle)
@@ -76,8 +87,8 @@ namespace SLS.Physics3D
                 break;
                 case AnchorPoint.Angle.Ceiling: 
                     Print(() => $"Hit a ceiling, normal: {hit.normal}. BONK.");
-                    Body.Velocity.y = 0;
-                    stepVelocity.y = 0;
+                    Body.Velocity.y = -.005f;
+                    stepVelocity.y = -.005f;
                 break;
                 default: throw new System.Exception($"Unknown AnchorPoint.Type {hit.angle} for normal {hit.normal}");
             }

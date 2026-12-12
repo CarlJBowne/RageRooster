@@ -2,6 +2,8 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 using UIImage = UnityEngine.UI.Image;
+using SLS.GeneralUtilities.Events;
+
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -34,7 +36,7 @@ public class TargetingManager : MonoBehaviour
 
     public static void ToggleAimingDownSights(bool value) => RangedChannel.ChangeRange(value ? Instance.rangedAimingRange : Instance.rangedHipFireRange);
 
-
+    private static List<EventTicket> events;
 
     // Unity lifecycle
     private void Awake()
@@ -47,17 +49,23 @@ public class TargetingManager : MonoBehaviour
 
         TargetType.Interactable.InteractionPopup = interactionPopup;
 
-        Input.Debug.ToggleTextOverlay.performed += _ =>
+        events = new()
         {
-            ShowDebugReticles = !ShowDebugReticles;
-            if (!ShowDebugReticles)
+            Input.Interact.SubscribePerformed(AttemptInteract),
+            Input.Debug.ToggleTextOverlay.SubscribePerformed(() =>
             {
-                interactionDebugReticle.gameObject.SetActive(false);
-                meleeDebugReticle.gameObject.SetActive(false);
-                rangedDebugReticle.gameObject.SetActive(false);
-            }
+                ShowDebugReticles = !ShowDebugReticles;
+                if (!ShowDebugReticles)
+                {
+                    interactionDebugReticle.gameObject.SetActive(false);
+                    meleeDebugReticle.gameObject.SetActive(false);
+                    rangedDebugReticle.gameObject.SetActive(false);
+                }
+            })
         };
     }
+    private void OnEnable() => events.SubscribeAll();
+    private void OnDisable() => events.UnSubscribeAll();
 
 
     private void FixedUpdate()
@@ -183,7 +191,7 @@ public class TargetingChannel
                 currentTarget.OnTargeted(prevTarget);
                 currentTarget.Target.UpdateTargetedState();
             }
-                
+
 
             if (TargetingManager.ShowDebugReticles && debugDisplayReticle != null)
             {

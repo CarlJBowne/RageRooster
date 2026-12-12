@@ -4,6 +4,7 @@ using System.Text;
 using SLS.GeneralUtilities.Events;
 using SLS.MenuCore;
 using SLS.Singletons;
+using UnityEngine;
 
 namespace RageRooster.Core
 {
@@ -27,7 +28,6 @@ namespace RageRooster.Core
         }
         protected static EventTicket canPauseTicket = null;
 
-
         public static event System.Action onPause;
         public static event System.Action onUnPause;
         public static event System.Action<bool> onPauseValue;
@@ -47,12 +47,12 @@ namespace RageRooster.Core
             public static void OnPause()
             {
                 onPause?.Invoke();
-                onPauseValue(true);
+                onPauseValue?.Invoke(true);
             }
             public static void OnUnPause()
             {
                 onUnPause?.Invoke();
-                onPauseValue(false);
+                onPauseValue?.Invoke(false);
             }
         }
 

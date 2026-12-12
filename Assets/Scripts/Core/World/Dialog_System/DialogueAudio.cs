@@ -3,6 +3,7 @@ using TMPro;
 using DG.Tweening;
 using FMOD;
 using FMODUnity;
+using RageRooster.Core;
 
 public class DialogueAudio : MonoBehaviour
 {
@@ -26,6 +27,7 @@ public class DialogueAudio : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        if (!Gameplay.Active) return;
         speaker = GetComponent<SpeakerScript>();
 
         animatedText = ConversationManager.instance.animatedText;

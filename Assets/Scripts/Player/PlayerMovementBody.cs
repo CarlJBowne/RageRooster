@@ -11,8 +11,8 @@ using Utilities.Xtensions;
 using Cinemachine.Utility;
 using RageRooster.Core.World;
 using SLS.Physics3D;
-using SLS.StateMachineH;
-using SLS.StateMachineH.Signals;
+using SLS.StateMachineUltimate;
+using SLS.StateMachineUltimate.Signals;
 
 using RageRooster.Player;
 using SLS.ListUtilities;
@@ -30,13 +30,14 @@ using System.Reflection;
 namespace RageRooster.Player
 {
     [RequireComponent(typeof(Rigidbody), typeof(CapsuleCollider), typeof(NavMeshAgent))]
-    public sealed class PlayerMovementBody : MovingBody
+    public sealed class PlayerMovementBody : MovementBody
     {
         #region Config
         /// <summary>
         /// Angle threshold for Bonking.
         /// </summary>
         [SerializeField] float bonkThreshold = 15;
+        [SerializeField] float moveUpdateThresholdSqr = 4;
         //[SerializeField] float platformDetectionFactor = 3;
         //[SerializeField] float platformLockRadius = .25f;
 
@@ -50,7 +51,6 @@ namespace RageRooster.Player
         {
             base.Awake();
             Singleton.Register(this);
-            _movingUpdateActionTimer.Start(MovingUpdateAction);
         }
         private void Start()
         {
@@ -90,22 +90,33 @@ namespace RageRooster.Player
 
         protected override void FixedUpdate()
         {
+            if (DISABLE_PHYSICS_BODIES) return;
+            if (Resolver == null) return;
+
             if (Velocity != null && Player.Active && Player.Animator != null)
                 Player.Animator.SetFloat(CurrentSpeedHash, Velocity.magnitudeH);
             if (PlayerStats.Active != null && PlayerStats.Active.d_moonJump && Input.Jump.IsPressed()) Velocity.u = 10f;
 
+            if (Anchor.Airborne && Player.StateMachine.Grounded) Player.StateMachine.Falling.Enter();
+
             Vector3 prePos = Position;
 
             base.FixedUpdate();
+
 
 #if UNITY_EDITOR
             if (Debug.DisplayDebugString)
                 DebugRR.DebugTextOverlay.SetText(Debug.StringBuilder.ToString());
 #endif
 
-            if (prePos != Position) _movingUpdateActionTimer.Tick();
+            movementTimer += (Position - prePos).sqrMagnitude;
+            if (movementTimer >= moveUpdateThresholdSqr)
+            {
+                movementTimer %= movementTimer;
+                MovingUpdateAction?.Invoke();
+            }
         }
-
+        private float movementTimer = 0;
 
 
         public override void OnAnchor(bool wasntGrounded, bool objectChange)
@@ -138,8 +149,7 @@ namespace RageRooster.Player
 
         #region Other
 
-        public static System.Action MovingUpdateAction;
-        private Timer _movingUpdateActionTimer = new(0.2f, true);
+        internal static System.Action MovingUpdateAction;
 
         public VolcanicVent CurrentVent
         {

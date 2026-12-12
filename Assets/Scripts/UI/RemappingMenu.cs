@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using Newtonsoft.Json.Linq;
 using RageRooster.Settings;
+using SLS.GeneralUtilities.Events;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -13,8 +14,6 @@ public class RemappingMenu : MonoBehaviour
 {
     public GameObject rebindingOverlay;
     public TMPro.TextMeshProUGUI rebindingText;
-
-
     [SerializeField]
     private ButtonEntry[] buttons = new ButtonEntry[0];
 
@@ -31,6 +30,7 @@ public class RemappingMenu : MonoBehaviour
 
             GameSettings.Remapping.Remap(buttons[i].main.action, completed =>
             {
+                finishedRebind?.Invoke();
                 rebindingOverlay.SetActive(false);
                 if (completed) buttons[i].UpdateImages();
                 Input.Enable();
@@ -38,6 +38,10 @@ public class RemappingMenu : MonoBehaviour
             });
         }
     }
+
+    public event Action finishedRebind;
+    public EventTicket SubscribeOnRebind(Action act, bool now = true) => new(() => finishedRebind += act, () => finishedRebind -= act, now);
+
 
     public void DefaultControls()
     {

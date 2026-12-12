@@ -1,12 +1,12 @@
 using EditorAttributes;
 using RageRooster.Core.Save;
-using SLS.StateMachineH;
+using SLS.StateMachineUltimate;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
-using static SLS.StateMachineH.StateAnimator;
+using static SLS.StateMachineUltimate.StateAnimator;
 using static UnityEngine.EventSystems.EventTrigger;
 
 
@@ -38,8 +38,7 @@ namespace RageRooster.Player
             {
                 float Dot = Vector3.Dot(controlDirection, currentDirection);
 
-                if (maxTurnSpeed > 0) Player.MovementBody.Direction.Set
-                        (Player.Controller.camAdjustedMovement, maxTurnSpeed * Time.fixedDeltaTime);
+                if (maxTurnSpeed > 0) Player.MovementBody.Direction.Set(controlDirection, maxTurnSpeed * Time.fixedDeltaTime);
 
                 if (!outwardTurn) currentSpeed *= Dot;
 

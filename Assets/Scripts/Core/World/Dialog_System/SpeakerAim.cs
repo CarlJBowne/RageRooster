@@ -7,6 +7,7 @@ License
 
 using System.Collections;
 using System.Collections.Generic;
+using RageRooster.Core;
 using UnityEngine;
 using UnityEngine.Animations.Rigging;
 
@@ -28,13 +29,13 @@ public class SpeakerAim : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
+        if (!Gameplay.Active || other == RageRooster.Services.Player.Collider)
             aimTarget = other.gameObject.transform;
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("Player"))
+        if (!Gameplay.Active || other == RageRooster.Services.Player.Collider)
             aimTarget = null;
     }
 }

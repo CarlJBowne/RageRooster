@@ -1,5 +1,6 @@
 using System;
 using System.Runtime.CompilerServices;
+using SLS.GeneralUtilities.Events;
 using SLS.Singletons;
 using UnityEngine;
 
@@ -12,7 +13,7 @@ namespace RageRooster.Core
         public static bool TryGet(out IPlayer res) => Register.TryGet(out res);
         public static bool Active => Register.Active;
 
-        public readonly static SingletonLocked<IPlayer> Register = new ("ANGUS_BUCKEYE_IS_RAD"); 
+        public static SingletonLocked<IPlayer> Register { get; private set; } = new("ANGUS_BUCKEYE_IS_RAD");
         public static bool Present => Get != null;
 
         Transform Transform { get; }
@@ -33,6 +34,8 @@ namespace RageRooster.Core
 
         event Action OnMovingUpdate;
         event Action OnRespawn;
+
+        public EventTicket SubscribeOnRespawn(Action act, bool now = true) => new(() => OnRespawn += act, () => OnRespawn -= act, now);
 
         public MonoBehaviour CurrentVent { get; set; }
 

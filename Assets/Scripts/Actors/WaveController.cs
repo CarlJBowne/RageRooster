@@ -6,6 +6,7 @@ using TMPro;
 using SLS.ObjectUtilities;
 using static RageRooster.Services;
 using RageRooster.Core;
+using SLS.GeneralUtilities.Events;
 
 public class WaveController : MonoBehaviour
 {
@@ -36,10 +37,12 @@ public class WaveController : MonoBehaviour
     private int activeEnemies = 0;
     private bool isActive = false;
     private Coroutine coroutine;
+    private EventTicket playerResetEventTicket;
 
     private void Start()
     {
         if (!Gameplay.Active) return;
+        EventTicket.Set(ref playerResetEventTicket, RageRooster.Services.Player.SubscribeOnRespawn(ResetArena));
 
         enemyPool.onCreateInstance += (Spawnable O) =>
             {
@@ -152,7 +155,7 @@ public class WaveController : MonoBehaviour
         RageRooster.Services.Player.OnRespawn -= ResetArena;
     }
 
-    private void OnDestroy() => RageRooster.Services.Player.OnRespawn -= ResetArena;
+    private void OnDestroy() => EventTicket.Destroy(ref playerResetEventTicket);
 
     private void OnDrawGizmosSelected()
     {

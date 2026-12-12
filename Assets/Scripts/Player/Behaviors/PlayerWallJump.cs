@@ -1,6 +1,6 @@
 using RageRooster.Core.Save;
 using SLS.Physics3D;
-using SLS.StateMachineH;
+using SLS.StateMachineUltimate;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -40,7 +40,7 @@ namespace RageRooster.Player
 
         public bool WallJump(Vector3 direction)
         {
-            if (Player.MovementBody.Sweep(Player.MovementBody.Direction.Value * 0.5f, out SweepPayload hit, buffer: Player.MovementBody.defaultCheckBuffer))
+            if (Player.MovementBody.Sweep(Player.MovementBody.Direction.Value * 0.5f, out PhysicsSweep hit, buffer: Player.MovementBody.defaultCheckBuffer))
             {
                 if (Vector3.Dot(Vector3.down, direction).Abs() > maxAngleDifference) return false;
 

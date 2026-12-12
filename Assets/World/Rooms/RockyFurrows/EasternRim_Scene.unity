@@ -397,7 +397,7 @@ MonoBehaviour:
   ignoreVerticalAngle: 1
   collider: {fileID: 66392603}
   spawnPoint: {fileID: 493301647}
-  forDeathOnly: 0
+  deathCheckpoint: 0
 --- !u!1001 &114639149
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2729,12 +2729,14 @@ MonoBehaviour:
     - {fileID: 1235815731}
     - {fileID: 66392604}
     - {fileID: 493301647}
+    - {fileID: 1681631861}
   <Spawns>k__BackingField:
   - {fileID: 778081728}
   - {fileID: 384656751}
   - {fileID: 1434085470}
   - {fileID: 1235815731}
   - {fileID: 493301647}
+  - {fileID: 1681631861}
   <EntranceActors>k__BackingField:
   - {fileID: 66392604}
 --- !u!4 &818894100
@@ -3262,12 +3264,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef09d88a70e32d14098d6df5749e5033, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RageRooster.RoomSystem.MovementSystems.TunnelTransition
-  destination:
-    room: {fileID: 0}
-    spawnID: 0
   fadeoutTime: 1
   cancellable: 0
   forceFullTransition: 0
+  lockCameraPosition: 0
+  lockCameraRotation: 0
 --- !u!1001 &1070344040
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3402,12 +3403,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef09d88a70e32d14098d6df5749e5033, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RageRooster.RoomSystem.MovementSystems.TunnelTransition
-  destination:
-    room: {fileID: 0}
-    spawnID: 0
   fadeoutTime: 1
   cancellable: 1
   forceFullTransition: 0
+  lockCameraPosition: 0
+  lockCameraRotation: 0
 --- !u!65 &1081098327
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5328,6 +5328,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3145813414867778545, guid: 6ec54ea628c80164a8279f37f545e574,
+        type: 3}
+      propertyPath: <Root>k__BackingField
+      value: 
+      objectReference: {fileID: 818894099}
     - target: {fileID: 7038734497254660928, guid: 6ec54ea628c80164a8279f37f545e574,
         type: 3}
       propertyPath: m_LocalScale.x
@@ -5379,6 +5384,18 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1681631859}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1681631861 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3145813414867778545, guid: 6ec54ea628c80164a8279f37f545e574,
+    type: 3}
+  m_PrefabInstance: {fileID: 1681631859}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87f84e3297bc58b42a482a677e3ef8ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RageRooster.Core::SpawnPoint
 --- !u!1 &1704277704
 GameObject:
   m_ObjectHideFlags: 17

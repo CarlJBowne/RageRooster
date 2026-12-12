@@ -30,9 +30,27 @@ MonoBehaviour:
       Data4: -1080161446
     Path: event:/Music/rockyFurrowHubMusic
   <flagDefaults>k__BackingField:
-    serializedKeys: []
-    serializedHashes: 
-    serializedValues: []
+    serializedKeys:
+    - FinishedTutorial
+    - TalkedToDropLaunchFrog
+    - FinishedLevel1
+    serializedHashes: ebf585bec204ec76a339fda7
+    serializedValues:
+    - rid: 5978800332897517912
+    - rid: 5978800332897517913
+    - rid: 5978800332897517914
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 5978800332897517912
+      type: {class: Flag/Bool, ns: SLS.SaveFileCore, asm: SLS.SaveFileCore}
+      data:
+        value: 0
+    - rid: 5978800332897517913
+      type: {class: Flag/Bool, ns: SLS.SaveFileCore, asm: SLS.SaveFileCore}
+      data:
+        value: 0
+    - rid: 5978800332897517914
+      type: {class: Flag/Bool, ns: SLS.SaveFileCore, asm: SLS.SaveFileCore}
+      data:
+        value: 0
