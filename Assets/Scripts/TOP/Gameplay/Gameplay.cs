@@ -51,6 +51,7 @@ namespace RageRooster.TOP
             yield return null;
 
             Debug.Log("Initializing Other Systems");
+            ObjectPool.EnablePooling();
             GlobalPool.Get.Initialize(rootObjects[7].transform);
             Player.Player.Ranged.eggPool.Initialize();
 

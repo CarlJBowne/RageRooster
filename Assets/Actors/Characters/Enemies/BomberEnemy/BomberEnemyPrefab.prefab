@@ -1780,12 +1780,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Behaviors>k__BackingField:
   - {fileID: 5184049509559812302}
-  - {fileID: 0}
+  - {fileID: 8078496522515381891}
   <Machine>k__BackingField: {fileID: 255690769701385632}
   <Parent>k__BackingField: {fileID: 255690769701385632}
   <Layer>k__BackingField: 0
   <Children>k__BackingField: []
-  <ChildCount>k__BackingField: 0
 --- !u!114 &5184049509559812302
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1831,6 +1830,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: SLS.StateMachineH.Runtime::SLS.StateMachineH.StateAnimator
   <State>k__BackingField: {fileID: 1556957864367648040}
+  CoreComp: {fileID: 3473136968267292163}
   action:
     type: 3
     NameID: Punching
@@ -1841,7 +1841,6 @@ MonoBehaviour:
     intValue: 0
     boolValue: 0
   doWhenNotFinal: 0
-  animator: {fileID: 3473136968267292163}
 --- !u!1 &1686500306249937576
 GameObject:
   m_ObjectHideFlags: 0
@@ -7194,8 +7193,10 @@ GameObject:
   - component: {fileID: 4164844196294852286}
   - component: {fileID: 5909932016510006484}
   - component: {fileID: 2040197430636609286}
+  - component: {fileID: -4555175505467982950}
+  - component: {fileID: -4684020774962886858}
   m_Layer: 7
-  m_Name: BomberEnemy 1
+  m_Name: BomberEnemyPrefab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7233,17 +7234,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Behaviors>k__BackingField:
   - {fileID: 3042019609250107629}
-  - {fileID: 0}
+  - {fileID: 2040197430636609286}
   <Machine>k__BackingField: {fileID: 0}
   <Parent>k__BackingField: {fileID: 0}
   <Layer>k__BackingField: 0
   <Children>k__BackingField:
   - {fileID: 5007312227450130214}
   - {fileID: 1556957864367648040}
-  <ChildCount>k__BackingField: 2
   <StatesSetup>k__BackingField: 1
   <StateHolder>k__BackingField: {fileID: 167646259101159326}
-  _singalManager: {fileID: 0}
+  <body>k__BackingField: {fileID: 0}
+  _singalManager: {fileID: 2040197430636609286}
 --- !u!136 &287593057092732791
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -7350,24 +7351,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b18e851c5f4414a439ad7d539149b8b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealth: 10
+  _current: 0
+  _max: 10
+  _min: 0
   damageEvent:
     _PersistentCalls: []
   depleteEvent:
     _PersistentCalls: []
+  healEvent:
+    _PersistentCalls: []
   immuneTags:
     intValue: 0
-  health: 0
+  OnValueChanged:
+    _PersistentCalls: []
+  OnMaxChanged:
+    _PersistentCalls: []
+  OnMinChanged:
+    _PersistentCalls: []
   stunTime: 0
   poofPrefab: {fileID: 0}
   stunComponents: []
-  entityActivity: {fileID: 0}
+  entityActivity: {fileID: -4684020774962886858}
   hierarchicalMachine: {fileID: 0}
   visualMachine: {fileID: 0}
   enemyLootSpawner: {fileID: 0}
   tintAnimator: {fileID: 7237475419804263782}
   ragdoll: {fileID: 0}
-  respawnTime: 5
   onDamageEvent:
     _PersistentCalls: []
 --- !u!114 &3042019609250107629
@@ -7427,8 +7436,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Target
   Types:
     items:
-    - rid: 440872388981686272
-    - rid: 440872388981686273
+    - rid: -2
+    - rid: -2
   RealPositionOffset: {x: 0, y: 0, z: 0}
   rigidBody: {fileID: 3526101412809164778}
   collider: {fileID: 287593057092732791}
@@ -7438,14 +7447,8 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 440872388981686272
-      type: {class: TargetType/Melee, ns: , asm: Assembly-CSharp}
-      data:
-        Target: {fileID: -5626565997039911734}
-    - rid: 440872388981686273
-      type: {class: TargetType/Ranged, ns: , asm: Assembly-CSharp}
-      data:
-        Target: {fileID: -5626565997039911734}
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!114 &2302346554342993742
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7488,7 +7491,7 @@ MonoBehaviour:
   minRagdollTime: 2
   maxRagdollTime: 5
   minRagdollVelocity: 0.2
-  rootBoneCollider: {fileID: 0}
+  rootBoneCollider: {fileID: 6201673363928838393}
   ragDollColliders:
   - {fileID: 6201673363928838393}
   - {fileID: 6301219794483224875}
@@ -7501,7 +7504,7 @@ MonoBehaviour:
   - {fileID: 3281941724138083745}
   - {fileID: 6987695458602436386}
   - {fileID: 5760920975354125583}
-  rootRigidBody: {fileID: 0}
+  rootRigidBody: {fileID: 3615573198686002107}
   ragDollRigidBodies:
   - {fileID: 3615573198686002107}
   - {fileID: 6298170253662193390}
@@ -7515,10 +7518,10 @@ MonoBehaviour:
   - {fileID: 8481048428969517530}
   - {fileID: 436478931466699469}
   defaultCollider: {fileID: 287593057092732791}
-  defaultRigidBody: {fileID: 0}
-  entityActivity: {fileID: 0}
+  defaultRigidBody: {fileID: 3526101412809164778}
+  entityActivity: {fileID: -4684020774962886858}
   grabbable: {fileID: 2302346554342993742}
-  health: {fileID: 0}
+  health: {fileID: 8286889519437266281}
 --- !u!114 &5909932016510006484
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7556,14 +7559,45 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: SLS.StateMachineH.Runtime::SLS.StateMachineH.Signals.SignalManager
   <State>k__BackingField: {fileID: 255690769701385632}
+  CoreComp: {fileID: 2040197430636609286}
   signals:
-    serializedNames: []
-    serializedKeys: 
+    serializedHashes: 
+    serializedKeys: []
     serializedValues: []
   blockParentNodes: 0
   blockGlobalNode: 0
-  manager: {fileID: 0}
   queueSignals: 1
+--- !u!114 &-4555175505467982950
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6425342840109763559}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11dd5e2eafeaaee49be5a582c7094c6a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SLS.ObjectUtilities::SLS.ObjectUtilities.Spawnable
+  Reserved: 0
+--- !u!114 &-4684020774962886858
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6425342840109763559}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb3807489f29eae45b14520befce1f9b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RageRooster.Actors::EntityActivity
+  disableComponents:
+  - {fileID: 255690769701385632}
+  - {fileID: 987003636535614580}
+  - {fileID: 3042019609250107629}
+  - {fileID: -5626565997039911734}
+  - {fileID: 2040197430636609286}
 --- !u!1 &6444659633783133527
 GameObject:
   m_ObjectHideFlags: 0
@@ -10394,12 +10428,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <Behaviors>k__BackingField:
-  - {fileID: 0}
+  - {fileID: 5710867706508935811}
   <Machine>k__BackingField: {fileID: 255690769701385632}
   <Parent>k__BackingField: {fileID: 255690769701385632}
   <Layer>k__BackingField: 0
   <Children>k__BackingField: []
-  <ChildCount>k__BackingField: 0
 --- !u!114 &5710867706508935811
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10413,6 +10446,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: SLS.StateMachineH.Runtime::SLS.StateMachineH.StateAnimator
   <State>k__BackingField: {fileID: 5007312227450130214}
+  CoreComp: {fileID: 3473136968267292163}
   action:
     type: 3
     NameID: Attacking
@@ -10423,7 +10457,6 @@ MonoBehaviour:
     intValue: 0
     boolValue: 0
   doWhenNotFinal: 0
-  animator: {fileID: 3473136968267292163}
 --- !u!1 &8821387949656344284
 GameObject:
   m_ObjectHideFlags: 0

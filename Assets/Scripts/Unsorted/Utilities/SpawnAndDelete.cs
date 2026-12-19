@@ -23,9 +23,6 @@ public class SpawnAndDelete : MonoBehaviour
     public void PerformSpawnAndDelete()
     {
         Instantiate(prefab, this.transform.position, Quaternion.identity);
-        //if (health) health.Destroy();
-        //else 
-            Destroy(gameObject);
-        //this.transform.gameObject.SetActive(false);
+        gameObject.SetActive(false);
     }
 }

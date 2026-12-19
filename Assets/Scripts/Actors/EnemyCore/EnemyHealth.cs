@@ -19,7 +19,7 @@ public class EnemyHealth : Health
     [SerializeField, HeaderItem(true)] EntityActivity entityActivity;
     [SerializeField, HeaderItem()] SLS.StateMachineUltimate.StateMachine hierarchicalMachine;
     [SerializeField, HeaderItem()] Unity.VisualScripting.StateMachine visualMachine;
-    [SerializeField, HeaderItem(true)] EnemyLootSpawner enemyLootSpawner;
+    [SerializeField, HeaderItem()] EnemyLootSpawner enemyLootSpawner;
 
     [HeaderItem, SerializeField] ColorTintAnimation tintAnimator;
     [HeaderItem, SerializeField] RagdollHandler ragdoll;
@@ -137,7 +137,7 @@ public class EnemyHealth : Health
     {
         if (hierarchicalMachine) hierarchicalMachine[0].Enter();
         if (visualMachine) visualMachine.enabled = true;
-        entityActivity.enabled = true;
+        if (entityActivity) entityActivity.enabled = true;
         InstantFill();
         if (ragdoll) ragdoll.State = RagdollHandler.States.Off;
     }

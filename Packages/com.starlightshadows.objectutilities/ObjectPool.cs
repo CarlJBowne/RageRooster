@@ -62,7 +62,7 @@ namespace SLS.ObjectUtilities
 
         public virtual void Initialize(bool Instant = false)
         {
-            if (initialized || initializing) return;
+            if (initialized || initializing || !ENABLED) return;
             if (Instant) for (int i = 0; i < initialSize; i++) NewInstance();
             else
             {
@@ -308,6 +308,12 @@ namespace SLS.ObjectUtilities
             }
         }
 
+
+        //Static functionality
+
+        public static bool ENABLED { get; private set; } = false;
+        public static void EnablePooling() => ENABLED = true;
+        public static void DisablePooling() => ENABLED = false;
 
 #if UNITY_EDITOR
         [CustomPropertyDrawer(typeof(ObjectPool), true)]

@@ -52,7 +52,7 @@ public class SpawnPoint : RoomActor
         if (snapToFloor && Physics.Raycast(transform.position, Vector3.down, out RaycastHit hit)) target = hit.point;
 
         Player.InstantMove(target, rotate ? transform.eulerAngles.y : null);
-        //Player.MovementBody.InstantSnapToFloor();
+        //Player.MovementBody.InstantSnapToFloor(); 
     }
 
     public void SetAsReturnLocation() => RoomManager.ReturnDestination = GetDestination();

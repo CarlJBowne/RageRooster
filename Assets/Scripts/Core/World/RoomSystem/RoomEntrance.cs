@@ -58,7 +58,11 @@ namespace RageRooster.Core.World
         /// </summary>
         public bool deathCheckpoint = false;
 
-
+        public override void Reset()
+        {
+            base.Reset();
+            HeaderItemAttribute.Reset(this);
+        }
 
 
 #if UNITY_EDITOR
@@ -127,7 +131,7 @@ namespace RageRooster.Core.World
 
                     UnityEditor.Handles.color = Color.white;
 
-                    Vector3 colliderRefPosition = collider.ClosestPoint(transform.position); 
+                    Vector3 colliderRefPosition = collider.ClosestPoint(transform.position);
                     Plane projectionPlane = new(worldDirHorizontal, colliderRefPosition);
                     float dis = projectionPlane.GetDistanceToPoint(transform.position);
                     //if (dis == 0) dis = 10;
@@ -204,7 +208,7 @@ namespace RageRooster.Core.World
         /// Packaged data about this entrance to be saved into a <see cref="RoomAsset"/>.
         /// </summary>
         [System.Serializable]
-        public class Data 
+        public class Data
         {
             public Vector3 point;
             public Vector3 direction;

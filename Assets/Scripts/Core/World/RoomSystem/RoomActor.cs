@@ -8,7 +8,7 @@ namespace RageRooster.Core.World
     {
         [field: SerializeField] public RoomRoot Root { get; set; }
 
-        public void Reset() => IRoomActor.RegisterWithRoot(this);
+        public virtual void Reset() => IRoomActor.RegisterWithRoot(this);
 
 
 

@@ -3,6 +3,7 @@ using UnityEngine;
 
 namespace SLS.ObjectUtilities
 {
+    [DefaultExecutionOrder(-2)] 
     public class EntitySpawn : MonoBehaviour
     {
         public Spawnable prefab;
@@ -19,6 +20,7 @@ namespace SLS.ObjectUtilities
 
         private void Awake()
         {
+            if (!ObjectPool.ENABLED) return;
             //if (Gameplay.GameState != Gameplay.GameStates.Active) return;
             actionDelayed = true;
             UpdateProxy.QueueUpdate(() =>
@@ -96,7 +98,7 @@ namespace SLS.ObjectUtilities
                         active = Spawnable.Instantiate(prefab.gameObject, transform);
                         active.Spawn(transform);
                     }
-                    active.SendMessage("OnSpawn");
+                    if(active != null) active.SendMessage("OnSpawn");
                 }
             }, "EntitySpawn", true);
         }
