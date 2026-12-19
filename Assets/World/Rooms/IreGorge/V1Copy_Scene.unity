@@ -206531,9 +206531,11 @@ MonoBehaviour:
     list:
     - {fileID: 1657722308}
     - {fileID: 1657722307}
+    - {fileID: 1283211627}
   <Spawns>k__BackingField:
   - {fileID: 1657722308}
   - {fileID: 1657722308}
+  - {fileID: 1283211627}
   <EntranceActors>k__BackingField: []
 --- !u!4 &818894100
 Transform:
@@ -292458,6 +292460,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3145813414867778545, guid: 6ec54ea628c80164a8279f37f545e574,
+        type: 3}
+      propertyPath: <Root>k__BackingField
+      value: 
+      objectReference: {fileID: 818894099}
     - target: {fileID: 4474092072436789108, guid: 6ec54ea628c80164a8279f37f545e574,
         type: 3}
       propertyPath: m_Radius
@@ -292493,6 +292500,18 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6ec54ea628c80164a8279f37f545e574, type: 3}
+--- !u!114 &1283211627 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3145813414867778545, guid: 6ec54ea628c80164a8279f37f545e574,
+    type: 3}
+  m_PrefabInstance: {fileID: 1283211626}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87f84e3297bc58b42a482a677e3ef8ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RageRooster.Core::SpawnPoint
 --- !u!4 &1283322126 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4075854913902232946, guid: e5008387b0532d649ad27791f070e6ff,
@@ -376176,7 +376195,8 @@ MonoBehaviour:
       mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089","$version":"A"},"$version":"A"},{"name":"PlayerTriggers","value":{"$content":[11,12],"$type":"System.Collections.Generic.List`1[[UnityEngine.GameObject,
       UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]"},"typeHandle":{"Identification":"System.Collections.Generic.List`1[[UnityEngine.GameObject,
       UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]],
-      mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089","$version":"A"},"$version":"A"}],"$version":"A"},"$version":"A"}}'
+      mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089","$version":"A"},"$version":"A"},{"name":"JumpWarpPos","value":{"x":0.0,"y":0.0,"z":0.0,"$type":"UnityEngine.Vector3"},"typeHandle":{"Identification":"UnityEngine.Vector3,
+      UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null","$version":"A"},"$version":"A"}],"$version":"A"},"$version":"A"}}'
     _objectReferences:
     - {fileID: 1507381843}
     - {fileID: 1507381846}
